@@ -12,9 +12,29 @@ let questionToPractice = null;
 let totalAnswered = 0;
 let totalCorrect = 0;
 let quizFinished = false;
+let questionBank = [];
 
+async function api(path, method='GET', body){
+        const token = localStorage.getItem('token'); // this is saved at login
+        const headers = { 'Content-Type': 'application/json' };
+        if(token) headers.Authorization = 'Bearer ' + token; // verifies whose logged in
+        
+        const res = await fetch('/api' + path, {
+            method: method,
+            headers: headers,
+            body: body ? JSON.stringify(body) : undefined
+        });
+        const data = await res.json().catch(() => ({})); // dont crash if data is empty
+            
+        if(!res.ok) throw new Error(data.error || 'Request failed');
+        return data; // {user, token}
+        }
 
+async function initialize_questions(){
+    questionBank = await api('/questions');
+}
 
+/**    
 
 const questionBank = [
     {
@@ -547,7 +567,7 @@ const questionBank = [
     }
 ];
 
-
+*/
 
 const flashcards = [
     {
@@ -1033,6 +1053,8 @@ function showQuestion() {
     submitButton.disabled = false;
     nextButton.hidden = true;
     quizFinished = false;
+
+    
 }
 
 
@@ -1202,7 +1224,7 @@ function checkAnswer() {
     }
 }
 
-
+ 
 function nextQuestion() {
     if (questionToPractice) {
         const question = questionBank.find(function(item) {
@@ -1274,7 +1296,8 @@ function continueTo(pageName) {
 }
 
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', async function() {
+    await initialize_questions();
     const themeToggle = document.getElementById('theme-toggle');
 
     
@@ -1288,6 +1311,7 @@ document.addEventListener('DOMContentLoaded', function() {
             themeToggle.textContent = '🌙';
             themeToggle.setAttribute('aria-label', 'Switch to dark mode');
         }
+        
     });
 
     
@@ -1326,45 +1350,43 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    loginForm.addEventListener('submit', function(event) {
+    loginForm.addEventListener('submit', async function(event) {
         event.preventDefault();
         if (!loginForm.reportValidity()) return;
 
         const email = document.getElementById('email').value.trim().toLowerCase();
         const password = document.getElementById('password').value;
         const name = document.getElementById('account-name').value.trim();
-        const accounts = getAccounts();
-
-        if (accountMode === 'signup') {
-            if (accounts[email]) {
-                loginMessage.textContent = 'An account with that email already exists. Please sign in.';
-                return;
+        
+        let accountAccess;
+        try {
+    
+            if (accountMode === 'signup'){
+                accountAccess = await api('/signup', 'POST', {name, email, password});
+            } else {
+                accountAccess = await api('/login', 'POST', { email, password });
             }
-            accounts[email] = { name: name, password: password, scores: [], missed: [] };
-            localStorage.setItem('roadReadyAccounts', JSON.stringify(accounts));
-        } else {
-            if (!accounts[email] || accounts[email].password !== password) {
-                loginMessage.textContent = 'Email or password not found. Check your details or create an account.';
-                return;
-            }
+            localStorage.setItem('token', accountAccess.token);
+            loginForm.reset()
+        } catch (err) {
+            loginMessage.textContent = err.message;
+            return
         }
+        
 
-        currentAccount = email;
+  
+        currentAccount = accountAccess.user.email;
         loggedIn = true;
-        const account = getAccounts()[email];
-        if (account.missed) {
-            localStorage.setItem('roadReadyMissed', JSON.stringify(account.missed));
-        }
-        if (lastQuizScore !== null) saveAccountProgress();
-        document.getElementById('account-nav-link').textContent = account.name ? account.name : 'My Account';
+        document.getElementById('account-nav-link').textContent = accountAccess.user.name ? accountAccess.user.name : 'My Account';
         document.getElementById('save-score-prompt').hidden = true;
-        loginMessage.textContent = accountMode === 'signup' ? 'Account created! Your progress can now be saved in this browser.' : 'Signed in! Your saved progress is ready.';
+        loginMessage.textContent = accountMode === 'signup' ? 'Account created!' : 'Signed in! Your saved progress is ready.';
         updateResults();
         renderMissedQuestions();
         showPage('results');
     });
 
     renderMissedQuestions();
+
     updateResults();
     showFlashcard();
 });
