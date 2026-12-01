@@ -342,7 +342,7 @@ function logout() {
     localStorage.removeItem('token');
     loggedIn = false;
     currentAccount = null;
-    missedQuestionList = [];
+    missedList = [];
     totalAnswered = 0;
     totalCorrect = 0;
     document.getElementById('account-nav-link').textContent = 'Sign In / Sign Up';
