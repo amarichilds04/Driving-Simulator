@@ -252,6 +252,7 @@ app.get('/api/questions', async (req, res) =>{
     res.json(question.rows);
 
     }catch (err) {
+        console.log('error:', err);
         res.status(500).json({ error: 'Questions were not able to be loaded.' });
     }
 });
