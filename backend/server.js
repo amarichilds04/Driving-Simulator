@@ -4,15 +4,24 @@ const path = require('path'); // path to connect to frontend
 const pool = require('./db');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
+const helmet = require('helmet');
+
 
 const app = express();// express app instance
 
 //var for port number
 const PORT = process.env.PORT || 4000;
 
+//establishes helmet for security and connection to web server
+app.set('trust proxy', 1);
+app.use(helmet ({ contentSecurityPolicy: false }));
+app.use(express.json({ limit: '10kb' }));
+
 //middleware to serve static files
-app.use(express.json());
 app.use(express.static(path.join(__dirname,'..','frontend')))
+
+
+app.get('/health', (req, res) => res.json({ ok: true }));
 
 //check for JWT when application starts
 function validateEnv(){
@@ -179,6 +188,87 @@ app.get('/api/questions', async (req, res) =>{
     }catch (err) {
         res.status(500).json({ error: 'Questions were not able to be loaded.' });
     }
+});
+
+app.post('/api/answer', authenticate, async (req, res) => {
+    const {question_id, selected } = req.body;
+
+   
+    try {
+        // get user id
+        const user = req.user.id;
+        
+        // look for answer
+        const search_answer = await pool.query (
+            'SELECT answer FROM questions WHERE id =$1',
+            [question_id]
+        );
+            
+        //if answer cant be found for whatever reason
+        if (search_answer.rows.length === 0 ){
+            return res.status(404).json({error: 'Question not found. '})
+        }
+
+        // the server searches as opposed to local browser
+        const correct_answer = search_answer.rows[0].answer === selected;
+       
+        // this tracks the answers users place into database
+        await pool.query(
+            `INSERT INTO user_answers (user_id, question_id, correct)
+             VALUES ($1, $2, $3)`,
+            [user, question_id, correct_answer]
+
+        );
+
+        if(correct_answer) {
+            await pool.query(
+            'DELETE FROM missed_questions WHERE user_id = $1 and question_id = $2',
+            [user, question_id]
+            );
+        } else {
+            await pool.query (
+                `INSERT INTO missed_questions (user_id, question_id, selected_answer)
+                 VALUES ($1, $2, $3) 
+                 ON CONFLICT (user_id, question_id)
+                 DO UPDATE SET selected_answer = EXCLUDED.selected_answer
+                `,
+                [user, question_id, selected]
+            )
+        }
+
+        res.json({correct_answer});
+    } catch (err){
+        console.error(err);
+        res.status(500).json({ error: 'Could not save answer.'});
+    }
+});
+
+app.get('/api/progress', authenticate, async(req, res) => {
+    try{
+        const missed_problems = await pool.query(
+            `SELECT question_id AS id, selected_answer as "selectedAnswer"
+            FROM missed_questions WHERE user_id = $1`,
+            [req.user.id]
+        );
+        const user_total = await pool.query(
+            `SELECT COUNT(*) AS answered,
+            COUNT(*) FILTER (WHERE correct) AS right
+            FROM user_answers WHERE user_id = $1`,
+            [req.user.id]
+        );
+
+        res.json({
+            missed: missed_problems.rows,
+            totals: {
+                answered: Number(user_total.rows[0].answered),
+            right: Number(user_total.rows[0].right)
+        }
+    });
+    } catch(err){
+        console.log(err)
+        res.status(500).json({ error: 'Problem or total could not be retrieved.'})
+    }
+    
 });
 
 

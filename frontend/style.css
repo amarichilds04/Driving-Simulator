@@ -343,6 +343,15 @@ body.dark .btn-secondary:hover {
     margin-bottom: 10px;
 }
 
+#logout-btn {
+    width: auto;
+    height: auto;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
 .text-button {
     border: none;
     background: transparent;
