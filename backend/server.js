@@ -2,9 +2,11 @@ require('dotenv').config(); // configure .env for JWT first
 const express = require('express'); // establish express
 const path = require('path'); // path to connect to frontend
 const pool = require('./db');
-const bcrypt = require('bcrypt');
-const jwt = require('jsonwebtoken');
-const helmet = require('helmet');
+const bcrypt = require('bcrypt'); // password hashing 
+const jwt = require('jsonwebtoken'); // JWT token for authentication and session
+const helmet = require('helmet'); // security
+const rateLimit = require('express-rate-limit');
+const authLimiter = rateLimit ({ windowMs: 15 * 60 * 1000, max: 10 }); // this prevents bot account creation from being spammed 
 
 
 const app = express();// express app instance
@@ -23,6 +25,8 @@ app.use(express.static(path.join(__dirname,'..','frontend')))
 
 app.get('/health', (req, res) => res.json({ ok: true }));
 
+app.use('/api/signup', authLimiter);
+app.use('/api/login', authLimiter);
 //check for JWT when application starts
 function validateEnv(){
     const required = ['JWT_SECRET']
@@ -289,6 +293,11 @@ app.get('/api/db-test', async (req, res) => {
             error: 'couldnt connect to db.'
         });
     }
+});
+
+app.user((err, req, res, next) => {
+    console.error(err);
+    res.status(500).json({ error: 'Server error '});
 });
 
 app.listen(PORT, ()=>{
