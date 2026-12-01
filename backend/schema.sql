@@ -43,3 +43,18 @@ CREATE TABLE user_answers (
      correct BOOLEAN NOT NULL,
      created_at TIMESTAMPTZ DEFAULT now()
 );
+
+-- table for driving game scores (one row per finished drive)
+CREATE TABLE driving_scores (
+    id SERIAL PRIMARY KEY,
+    user_id INT NOT NULL REFERENCES users(id),
+    mode TEXT NOT NULL,
+    score INT NOT NULL,
+    bonus_points INT NOT NULL,
+    penalty_points INT NOT NULL,
+    failed BOOLEAN NOT NULL,
+    seconds INT NOT NULL,
+    details JSONB NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT now()
+);
+CREATE INDEX ON driving_scores (user_id, created_at DESC);

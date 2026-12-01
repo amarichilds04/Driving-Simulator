@@ -170,6 +170,68 @@ app.get('/api/me', authenticate, async (req, res) =>{
 
 });
 
+// ---- Driving game scores ----
+const BONUS_CAP = 50;      // must match MaxBonus in the Unity game
+const PASS_MARK = 80;
+const clampInt = (n, lo, hi) => Math.min(hi, Math.max(lo, Math.round(Number(n) || 0)));
+
+// Save a finished drive. The user comes from the login token, never from the game's data.
+app.post('/api/scores', authenticate, async (req, res) => {
+    try {
+        const p = req.body;
+        const mode = p && typeof p.mode === 'string' ? p.mode.toLowerCase() : '';
+        if (!p || p.game !== 'RoadReady' || p.version !== 1 ||
+            !['tutorial', 'reallife'].includes(mode) ||
+            !Array.isArray(p.infractions) || !Array.isArray(p.bonuses) ||
+            p.infractions.length > 2000 || p.bonuses.length > 2000) {
+            return res.status(400).json({ error: 'Invalid score data.' });
+        }
+
+        // Recompute the score instead of trusting the number the game sent
+        const penalty = p.infractions.reduce((s, i) => s + clampInt(i && i.points, 0, 100), 0);
+        const bonus = Math.min(BONUS_CAP,
+            p.bonuses.reduce((s, b) => s + clampInt(b && b.points, 0, 10), 0));
+        const score = Math.max(0, 100 - penalty + bonus);
+
+        const result = await pool.query(
+            `INSERT INTO driving_scores
+               (user_id, mode, score, bonus_points, penalty_points, failed, seconds, details)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+             RETURNING id, score, created_at`,
+            [req.user.id, mode, score, bonus, penalty,
+            mode === 'tutorial' && score < PASS_MARK,
+            clampInt(p.seconds, 0, 86400),
+            JSON.stringify({
+                infractions: p.infractions,
+                bonuses: p.bonuses,
+                problemAreas: Array.isArray(p.problemAreas) ? p.problemAreas : [],
+                objectivesCompleted: clampInt(p.objectivesCompleted, 0, 1000),
+                objectivesTotal: clampInt(p.objectivesTotal, 0, 1000)
+            })]
+        );
+        res.status(201).json(result.rows[0]);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Could not save score.' });
+    }
+});
+
+// The logged-in user's past drives (newest first)
+app.get('/api/scores', authenticate, async (req, res) => {
+    try {
+        const r = await pool.query(
+            `SELECT id, mode, score, bonus_points, penalty_points, failed, seconds, created_at
+             FROM driving_scores WHERE user_id = $1
+             ORDER BY created_at DESC LIMIT 50`,
+            [req.user.id]
+        );
+        res.json(r.rows);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Could not load scores.' });
+    }
+});
+
 app.get('/api/questions', async (req, res) =>{
    
    try{
@@ -295,7 +357,7 @@ app.get('/api/db-test', async (req, res) => {
     }
 });
 
-app.user((err, req, res, next) => {
+app.use((err, req, res, next) => {
     console.error(err);
     res.status(500).json({ error: 'Server error '});
 });

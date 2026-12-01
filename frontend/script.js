@@ -487,7 +487,7 @@ function saveMissedQuestion(question, selectedAnswer) {
 
             return item;
         });
-    }
+  }
 
     missedList = missedQuestions;
 }
@@ -776,9 +776,10 @@ function showPage(pageName) {
         }
     }
 
-    if (pageName === 'game') {
-        renderMissedQuestions();
-    }
+    if (pageName === 'gameplay') {
+    const frame = document.getElementById('game-frame');
+    if (!frame.src) frame.src = '/game/index.html';
+}
 
     if (pageName === 'results') {
         updateResults();

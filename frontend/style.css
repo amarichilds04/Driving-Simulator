@@ -343,6 +343,15 @@ body.dark .btn-secondary:hover {
     margin-bottom: 10px;
 }
 
+#game-frame {
+    width: 100%;
+    max-width: 960px;
+    aspect-ratio: 960 / 645;
+    border: 0;
+    display: block;
+    margin: 0 auto;
+}
+
 #logout-btn {
     width: auto;
     height: auto;
