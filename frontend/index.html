@@ -1,340 +1,583 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="RoadReady driving practice website">
-    <title>RoadReady | Driving Practice</title>
+    <meta name="description" content="RoadReady: Missouri driver's exam practice, built on the Missouri Driver Guide">
+    <title>RoadReady | Missouri Driving Practice</title>
     <link rel="stylesheet" href="style.css">
+    <script src="data.js" defer></script>
+    <script src="i18n.js" defer></script>
     <script src="script.js" defer></script>
+    <script src="features.js" defer></script>
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content" data-i18n="nav.skip">Skip to main content</a>
+
     <header class="site-header">
         <div class="header-content">
             <a href="#" class="brand" onclick="showPage('home'); return false;">
-                🚗 RoadReady
+                🚗 RoadReady <span class="brand-state" data-i18n="brand.state">Missouri</span>
             </a>
 
-            <nav class="main-nav" aria-label="Main navigation">
-                <a href="#" onclick="showPage('home'); return false;">Home</a>
-                <a href="#" onclick="showPage('game'); return false;">Practice</a>
-                <a href="#" onclick="showPage('gameplay'); return false;">Game</a>
-                <a href="#" onclick="showPage('quiz'); return false;">Quiz</a>
-                <a href="#" onclick="showPage('results'); return false;">Results</a>
-                <a href="#" onclick="openAccountPage(); return false;" id="account-nav-link">Sign In / Sign Up</a>
+            <nav class="main-nav" aria-label="Main navigation" data-i18n-aria-label="nav.label">
+                <a href="#" data-page="home" onclick="showPage('home'); return false;" data-i18n="nav.home">Home</a>
+                <a href="#" data-page="resources" onclick="showPage('resources'); return false;" data-i18n="nav.resources">Resources</a>
+                <a href="#" data-page="game" onclick="showPage('game'); return false;" data-i18n="nav.practice">Practice</a>
+                <a href="#" data-page="quiz" onclick="showPage('quiz'); return false;" data-i18n="nav.quiz">Quiz</a>
+                <a href="#" data-page="gameplay" onclick="showPage('gameplay'); return false;" data-i18n="nav.game">Game</a>
+                <a href="#" data-page="results" onclick="showPage('results'); return false;" data-i18n="nav.results">Results</a>
             </nav>
 
-            <button type="button" class="theme-toggle" id="theme-toggle"
-                aria-label="Switch to dark mode">🌙</button>
-            <button id="logout-btn" class="theme-toggle" hidden> Log out</button>
+            <div class="account-area">
+                <span class="welcome-text" id="welcome-text" hidden></span>
+                <a href="#" class="account-link" onclick="handleAccountLink(); return false;" id="account-nav-link" data-i18n="nav.signin">Sign In / Sign Up</a>
+                <label class="language-picker">
+                    <span class="visually-hidden" data-i18n="nav.language">Language</span>
+                    <span aria-hidden="true">🌐</span>
+                    <select id="language-select">
+                        <option value="en">English</option>
+                        <option value="es">Español</option>
+                        <option value="zh">中文</option>
+                        <option value="fr">Français</option>
+                        <option value="ar">العربية</option>
+                    </select>
+                </label>
+                <button type="button" class="theme-toggle" id="theme-toggle"
+                    aria-label="Switch to dark mode">🌙</button>
+            </div>
         </div>
     </header>
 
-    <main>
-        
+    <main id="main-content">
+
+        <!-- ================= HOME ================= -->
         <section class="page active" id="home">
             <div class="hero">
                 <div class="hero-content">
-                    <p class="eyebrow">YOUR JOURNEY STARTS HERE</p>
-                    <h1>Get ready to hit the road.</h1>
-                    <p>
-                        Practice your driving knowledge, take quizzes, and review
-                        questions you need to work on before you take it in
-                        real life!
+                    <p class="eyebrow" data-i18n="home.eyebrow">MISSOURI DRIVER'S EXAM PREP</p>
+                    <h1 data-i18n="home.title">Get ready to hit Missouri roads.</h1>
+                    <p class="welcome-banner" id="home-welcome" hidden></p>
+                    <p data-i18n="home.intro">
+                        Read the Missouri Driver Guide, practice with flashcards, take quizzes,
+                        and try the driving game before you take your written and driving
+                        tests in real life!
                     </p>
 
                     <div class="hero-actions">
-                        <button class="btn btn-primary"
-                            onclick="continueTo('game')">Start Practicing</button>
-                        <button class="btn btn-secondary"
-                            onclick="continueTo('quiz')">Take a Quiz</button>
+                        <button class="btn btn-primary" onclick="continueTo('resources')" data-i18n="home.readGuide">Read the Guide</button>
+                        <button class="btn btn-secondary" onclick="continueTo('game')" data-i18n="home.startPracticing">Start Practicing</button>
+                        <button class="btn btn-secondary" onclick="openQuizMode('exam')" data-i18n="home.takeExam">Take a Mock Exam</button>
                     </div>
                 </div>
 
                 <div class="hero-card">
-                    <div class="road-illustration">
+                    <div class="road-illustration" aria-hidden="true">
+                        <div class="road-tree tree-1">🌳</div>
+                        <div class="road-tree tree-2">🌲</div>
+                        <div class="road-tree tree-3">🌳</div>
                         <div class="road-lane"></div>
                         <div class="road-car">🚙</div>
                     </div>
-                    <h2>Your road to readiness</h2>
-                    <p>Choose a section to get started.</p>
+                    <h2 data-i18n="home.cardTitle">Your road to readiness</h2>
+                    <div class="readiness-mini">
+                        <div class="readiness-bar"><span id="home-readiness-fill"></span></div>
+                        <p id="home-readiness-text" data-i18n="home.cardText">Choose a section to get started.</p>
+                    </div>
                 </div>
             </div>
 
+            <aside class="state-note" aria-label="About this site" data-i18n-aria-label="home.aboutLabel">
+                <div class="state-badge" aria-hidden="true">MO</div>
+                <div>
+                    <h2 data-i18n="home.moTitle">Made for Missouri drivers</h2>
+                    <p data-i18n="home.moText">
+                        Everything on RoadReady is based on the official <strong>Missouri Driver Guide</strong>
+                        from the Missouri Department of Revenue, so it lines up with what is on the Missouri
+                        written test. Most of it is good driving knowledge anywhere, but laws such as speed
+                        limits, permit ages, fees, and alcohol limits can be different in other states.
+                    </p>
+                </div>
+            </aside>
+
             <section class="content-section">
                 <div class="section-heading">
-                    <p class="eyebrow">YOUR DASHBOARD</p>
-                    <h2>Where would you like to go?</h2>
+                    <p class="eyebrow" data-i18n="home.dashEyebrow">YOUR DASHBOARD</p>
+                    <h2 data-i18n="home.dashTitle">Where would you like to go?</h2>
+                    <p data-i18n="home.dashText">New here? Start with the guide, then practice, then quiz yourself.</p>
                 </div>
 
                 <div class="feature-grid">
                     <article class="feature-card">
-                        <div class="feature-icon">📚</div>
-                        <h3>Practice</h3>
-                        <p>Review questions you have missed.</p>
-                        <button class="text-button"
-                            onclick="continueTo('game')">Open Practice →</button>
+                        <div class="feature-icon">📖</div>
+                        <h3 data-i18n="card.resources.title">Resources</h3>
+                        <p data-i18n="card.resources.text">Read the Missouri Driver Guide before you practice.</p>
+                        <button class="text-button" onclick="continueTo('resources')" data-i18n="card.resources.button">Open Resources →</button>
                     </article>
 
                     <article class="feature-card">
-                        <div class="feature-icon">🚗</div>
-                        <h3>Driving Game</h3>
-                        <p>Visit the driving game area.</p>
-                        <button class="text-button"
-                            onclick="continueTo('gameplay')">Open Game →</button>
+                        <div class="feature-icon">📚</div>
+                        <h3 data-i18n="card.practice.title">Practice</h3>
+                        <p data-i18n="card.practice.text">Study flashcards and review questions you have missed.</p>
+                        <button class="text-button" onclick="continueTo('game')" data-i18n="card.practice.button">Open Practice →</button>
                     </article>
 
                     <article class="feature-card">
                         <div class="feature-icon">📝</div>
-                        <h3>Quiz</h3>
-                        <p>Test your driving knowledge.</p>
-                        <button class="text-button"
-                            onclick="continueTo('quiz')">Open Quiz →</button>
+                        <h3 data-i18n="card.quiz.title">Quiz</h3>
+                        <p data-i18n="card.quiz.text">Practice questions by chapter, or take a full 25-question mock exam.</p>
+                        <button class="text-button" onclick="continueTo('quiz')" data-i18n="card.quiz.button">Open Quiz →</button>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">🛑</div>
+                        <h3 data-i18n="card.signs.title">Road Signs</h3>
+                        <p data-i18n="card.signs.text">See a sign, pick what it means. How many can you get?</p>
+                        <button class="text-button" onclick="openQuizMode('signs')" data-i18n="card.signs.button">Start Sign Quiz →</button>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">🚗</div>
+                        <h3 data-i18n="card.game.title">Driving Game</h3>
+                        <p data-i18n="card.game.text">Put the rules into practice behind the wheel.</p>
+                        <button class="text-button" onclick="continueTo('gameplay')" data-i18n="card.game.button">Open Game →</button>
                     </article>
 
                     <article class="feature-card">
                         <div class="feature-icon">📊</div>
-                        <h3>Results</h3>
-                        <p>Check your quiz progress.</p>
-                        <button class="text-button"
-                            onclick="continueTo('results')">View Results →</button>
+                        <h3 data-i18n="card.results.title">Results</h3>
+                        <p data-i18n="card.results.text">Track your progress, badges, and readiness.</p>
+                        <button class="text-button" onclick="continueTo('results')" data-i18n="card.results.button">View Results →</button>
                     </article>
                 </div>
             </section>
-        </section>
 
-       
-<section class="page" id="game">
-    <div class="page-heading">
-        <p class="eyebrow">PRACTICE AREA</p>
-        <h1>Practice</h1>
-        <p>Use these flashcards to review driving rules. You can study without creating an account.</p>
-    </div>
-
-    <section class="panel">
-        <div class="panel-heading">
-            <h2>Driving Flashcards</h2>
-            <span class="status-label" id="flashcard-count">Card 1 of 44</span>
-        </div>
-
-        <p>Review 44 topics to help you prepare for the Missouri Driver's Exam.</p>
-
-        <button
-            type="button"
-            class="flashcard"
-            id="flashcard"
-            aria-label="Driving flashcard. Click to see its definition."
-            aria-pressed="false"
-        >
-            <span class="flashcard-inner" id="flashcard-inner">
-
-                <span class="flashcard-face flashcard-front">
-                    <span class="flashcard-side">TOPIC</span>
-
-                    <span class="flashcard-title" id="flashcard-front-title">
-                        Railroad Crossing Without Gates
-                    </span>
-
-                    <span class="flashcard-hint">
-                        Click the card to see the definition
-                    </span>
-                </span>
-
-               
-<span class="flashcard-face flashcard-back">
-    <span class="flashcard-side">DEFINITION</span>
-
-    <span class="flashcard-meaning" id="flashcard-back-meaning">
-        Slow down, look and listen for trains, and yield to any train.
-    </span>
-
-    <img
-        class="road-sign-image"
-        id="flashcard-back-image"
-        src=""
-        alt=""
-        hidden
-    >
-
-    <span class="flashcard-hint">
-        Click the card to see the topic
-    </span>
-</span>
-
-
-        <div class="panel-actions flashcard-controls">
-            <button type="button" class="btn btn-secondary" id="previous-card">
-                Previous
-            </button>
-
-            <button type="button" class="btn btn-secondary" id="next-card">
-                Next
-            </button>
-        </div>
-
-        <div class="panel missed-review-panel">
-            <div class="panel-heading">
-
-                        <h2>Questions to Review</h2>
-                        <span class="status-label" id="missed-count">0 questions</span>
-                    </div>
-                    <p>Questions you miss on a quiz will appear here when you sign in and save your progress.</p>
-                    <div id="missed-questions"><p>No saved missed questions yet.</p></div>
+            <section class="feedback-panel">
+                <div class="feedback-text">
+                    <p class="eyebrow" data-i18n="fb.eyebrow">FEEDBACK</p>
+                    <h2 data-i18n="fb.title">Tell us what you think</h2>
+                    <p data-i18n="fb.text">Pick the one that matches what you tried. It only takes a few minutes and helps us make RoadReady better.</p>
                 </div>
-                <div class="panel-actions">
-                    <button class="btn btn-primary"
-                        onclick="continueTo('quiz')">Start a Quiz</button>
+                <div class="feedback-buttons">
+                    <a class="btn btn-primary" href="https://forms.gle/7jKjTgARsEEyJ7Lg6" target="_blank" rel="noopener" data-i18n="fb.website">🌐 I used the website</a>
+                    <a class="btn btn-primary" href="https://forms.gle/vnrv4G1v3NwZWDScA" target="_blank" rel="noopener" data-i18n="fb.game">🚗 I played the game</a>
+                    <a class="btn btn-primary" href="https://forms.gle/1kHHcR9DFPDFv3so9" target="_blank" rel="noopener" data-i18n="fb.both">⭐ I did both</a>
+                    <a class="feedback-general" href="https://forms.gle/uk5MbVb4SBqwWAuy8" target="_blank" rel="noopener" data-i18n="fb.general">Just have general feedback? Tell us here →</a>
                 </div>
             </section>
         </section>
 
-        <section class="page" id="gameplay">
+        <!-- ================= RESOURCES ================= -->
+        <section class="page" id="resources">
             <div class="page-heading">
-                <p class="eyebrow">INTERACTIVE EXPERIENCE</p>
-                <h1>Road Ready: Driving Simulator</h1>
+                <p class="eyebrow" data-i18n="res.eyebrow">STUDY RESOURCES</p>
+                <h1 data-i18n="res.title">Missouri Driver Guide</h1>
+                <p data-i18n="res.intro">
+                    Read this before you practice. The Missouri written test has 25 multiple-choice
+                    questions (you need 20 correct to pass), and every question comes from this guide.
+                </p>
             </div>
 
-            <section class="panel">
-              <!-- /<div class="game-scene">
-                    <div class="game-sky">☁️　　☁️</div>
-                    <div class="game-road">
-                        <div class="game-road-lines"></div>
-                        <div class="game-player-car">🚗</div>
-                    </div>
-                </div> --> 
-                <iframe
-                    id="game-frame"
-                    title="Driving simulator"
-                    allow="fullscreen"
-                    allowfullscreen>
-                </iframe>
-                
+            <div class="state-note compact">
+                <div class="state-badge" aria-hidden="true">MO</div>
+                <p data-i18n="res.note">
+                    This is the Missouri Department of Revenue's official guide. The safe-driving chapters
+                    apply anywhere, but Missouri-specific rules (permits, fees, speed limits, points, insurance)
+                    may differ in other states. For the newest version, visit
+                    <a href="https://dor.mo.gov/" target="_blank" rel="noopener">dor.mo.gov</a>.
+                </p>
+            </div>
 
+            <p class="language-note" id="guide-language-note" data-i18n="res.englishOnly" hidden>
+                The Driver Guide is only available in English. The rest of the site is translated.
+            </p>
 
-                
-              
-                <div class="panel-actions">
-                    <button type="button" class="btn btn-primary" id="finish-game">Finish Game</button>
-                    <button class="btn btn-secondary"
-                        onclick="showPage('game')">Back to Practice</button>
+            <div class="reading-progress">
+                <div class="reading-progress-text">
+                    <strong id="reading-progress-label">0 of 16 chapters read</strong>
+                    <span data-i18n="res.progressHint">A chapter is checked off once you have scrolled through it.</span>
                 </div>
-            </section>
+                <div class="progress-track"><span id="reading-progress-fill"></span></div>
+            </div>
+
+            <div class="panel-actions resources-actions">
+                <a class="btn btn-primary" href="resources/Missouri-Driver-Guide.pdf" target="_blank" rel="noopener" data-i18n="res.openPdf">Open the original PDF</a>
+                <button type="button" class="btn btn-secondary" onclick="continueTo('game')" data-i18n="res.goPractice">Done reading? Go to Practice →</button>
+            </div>
+
+            <div class="guide-layout" id="guide-content">
+                <p data-i18n="res.loading">Loading the Driver Guide…</p>
+            </div>
+
+            <button type="button" class="back-to-top" id="guide-back-to-top" hidden data-i18n="res.backToTop">↑ Back to chapters</button>
         </section>
 
-        <section class="page" id="quiz">
+        <!-- ================= PRACTICE ================= -->
+        <section class="page" id="game">
             <div class="page-heading">
-                <p class="eyebrow">QUIZ CENTER</p>
-                <h1>Driving Quiz</h1>
-                <p>Choose an answer and submit it to see your result.</p>
+                <p class="eyebrow" data-i18n="prac.eyebrow">PRACTICE AREA</p>
+                <h1 data-i18n="prac.title">Practice</h1>
+                <p data-i18n="prac.intro">Use these flashcards to review Missouri driving rules. You can study without creating an account.</p>
             </div>
 
             <section class="panel">
                 <div class="panel-heading">
-                    <h2 id="question-count">Practice Question</h2>
-                    <span class="status-label">Multiple choice</span>
+                    <h2 data-i18n="prac.flashTitle">Driving Flashcards</h2>
+                    <span class="status-label" id="flashcard-count">Card 1 of 44</span>
+                </div>
+
+                <p data-i18n="prac.flashText">Review 44 topics to help you prepare for the Missouri Driver's Exam.</p>
+
+                <button type="button" class="flashcard" id="flashcard"
+                    aria-label="Driving flashcard. Click to see its definition." aria-pressed="false">
+                    <span class="flashcard-inner" id="flashcard-inner">
+                        <span class="flashcard-face flashcard-front">
+                            <span class="flashcard-side" data-i18n="prac.topic">TOPIC</span>
+                            <span class="flashcard-title" id="flashcard-front-title">Railroad Crossing Without Gates</span>
+                            <span class="flashcard-hint" data-i18n="prac.hintFront">Click the card to see the definition</span>
+                        </span>
+                        <span class="flashcard-face flashcard-back">
+                            <span class="flashcard-side" data-i18n="prac.definition">DEFINITION</span>
+                            <span class="flashcard-meaning" id="flashcard-back-meaning">Slow down, look and listen for trains, and yield to any train.</span>
+                            <img class="road-sign-image" id="flashcard-back-image" src="" alt="" hidden>
+                            <span class="flashcard-hint" data-i18n="prac.hintBack">Click the card to see the topic</span>
+                        </span>
+                    </span>
+                </button>
+
+                <div class="panel-actions flashcard-controls">
+                    <button type="button" class="btn btn-secondary" id="previous-card" data-i18n="prac.previous">Previous</button>
+                    <button type="button" class="btn btn-secondary" id="shuffle-cards" data-i18n="prac.shuffle">Shuffle</button>
+                    <button type="button" class="btn btn-secondary" id="next-card" data-i18n="prac.next">Next</button>
+                </div>
+
+                <div class="panel missed-review-panel">
+                    <div class="panel-heading">
+                        <h2 data-i18n="prac.reviewTitle">Questions to Review</h2>
+                        <span class="status-label" id="missed-count">0 questions</span>
+                    </div>
+                    <p data-i18n="prac.reviewText">Questions you miss on a quiz will appear here so you can try them again.</p>
+                    <div id="missed-questions"></div>
+                </div>
+                <div class="panel-actions">
+                    <button class="btn btn-primary" onclick="continueTo('quiz')" data-i18n="prac.startQuiz">Start a Quiz</button>
+                </div>
+            </section>
+        </section>
+
+        <!-- ================= GAME ================= -->
+        <section class="page" id="gameplay">
+            <div class="page-heading">
+                <p class="eyebrow" data-i18n="game.eyebrow">INTERACTIVE EXPERIENCE</p>
+                <h1 data-i18n="game.title">Road Ready: Driving Simulator</h1>
+                <p data-i18n="game.intro">Play the driving game below. No account is needed.</p>
+            </div>
+
+            <section class="panel">
+                <iframe id="game-frame" title="RoadReady driving simulator" allow="fullscreen" allowfullscreen></iframe>
+                <p id="score-status" role="status" aria-live="polite"></p>
+
+                <div class="panel-actions">
+                    <button class="btn btn-secondary" onclick="showPage('game')" data-i18n="game.back">Back to Practice</button>
+                    <a class="btn btn-primary" href="https://forms.gle/vnrv4G1v3NwZWDScA" target="_blank" rel="noopener" data-i18n="fb.gameButton">💬 Give feedback on the game</a>
+                    <a class="btn btn-secondary" href="https://forms.gle/1kHHcR9DFPDFv3so9" target="_blank" rel="noopener" data-i18n="fb.bothButton">Used the website too? Give feedback on both</a>
+                </div>
+            </section>
+        </section>
+
+        <!-- ================= QUIZ ================= -->
+        <section class="page" id="quiz">
+            <div class="page-heading">
+                <p class="eyebrow" data-i18n="quiz.eyebrow">QUIZ CENTER</p>
+                <h1 data-i18n="quiz.title">Driving Quiz</h1>
+                <p data-i18n="quiz.intro">Questions are modeled on the Missouri written test. Pick a mode below.</p>
+            </div>
+
+            <div class="mode-tabs" role="tablist" aria-label="Quiz modes" data-i18n-aria-label="quiz.modesLabel">
+                <button type="button" class="mode-tab active" role="tab" data-mode="practice" aria-selected="true">
+                    <span class="mode-icon">📝</span>
+                    <span><strong data-i18n="quiz.tabPractice">Practice Quiz</strong>
+                    <small data-i18n="quiz.tabPracticeSub">One question at a time, with answers</small></span>
+                </button>
+                <button type="button" class="mode-tab" role="tab" data-mode="exam" aria-selected="false">
+                    <span class="mode-icon">⏱️</span>
+                    <span><strong data-i18n="quiz.tabExam">Mock Exam</strong>
+                    <small data-i18n="quiz.tabExamSub">25 questions, just like the real test</small></span>
+                </button>
+                <button type="button" class="mode-tab" role="tab" data-mode="signs" aria-selected="false">
+                    <span class="mode-icon">🛑</span>
+                    <span><strong data-i18n="quiz.tabSigns">Road Signs</strong>
+                    <small data-i18n="quiz.tabSignsSub">What does this sign mean?</small></span>
+                </button>
+            </div>
+
+            <!-- Practice quiz -->
+            <section class="panel quiz-mode" id="mode-practice">
+                <div class="panel-heading">
+                    <div class="chapter-filter">
+                        <label for="chapter-filter" data-i18n="quiz.chapterLabel">Study by chapter</label>
+                        <select id="chapter-filter"></select>
+                    </div>
+                    <div class="quiz-meta">
+                        <span class="status-label score-label" id="quiz-score">Score: 0 / 0</span>
+                    </div>
                 </div>
 
                 <div id="quiz-question-area"></div>
 
                 <p id="quiz-feedback" role="status" aria-live="polite"></p>
+                <div id="quiz-read-more"></div>
 
                 <div class="panel-actions">
-                    <button type="button" class="btn btn-primary"
-                        id="submit-quiz">Submit Answer</button>
-
-                    <button type="button" class="btn btn-secondary"
-                        id="next-question" hidden>Next Question</button>
-
-                    <button type="button" class="btn btn-secondary"
-                        onclick="showPage('game')">Review Practice</button>
+                    <button type="button" class="btn btn-primary" id="submit-quiz" data-i18n="quiz.submit">Submit Answer</button>
+                    <button type="button" class="btn btn-secondary" id="next-question" hidden data-i18n="quiz.nextQuestion">Next Question</button>
+                    <button type="button" class="btn btn-secondary" id="skip-question" data-i18n="quiz.skip">Skip Question</button>
+                    <button type="button" class="btn btn-secondary" onclick="showPage('game')" data-i18n="quiz.review">Review Practice</button>
+                    <button type="button" class="btn btn-ghost reset-trigger" data-reset-status="quiz-reset-status" data-i18n="quiz.resetScore">Reset Score</button>
                 </div>
+                <p class="reset-status" id="quiz-reset-status" role="status" aria-live="polite"></p>
+                <p class="shortcut-hint" data-i18n="quiz.shortcuts">Tip: press 1–4 to pick an answer, Enter to submit, S to skip.</p>
+
                 <div class="save-prompt" id="save-score-prompt" hidden>
-                    <h2>Want to improve your score?</h2>
-                    <p>If you would like your score to be saved and want to improve your score and see what you missed, please create an account or sign in. You can also keep practicing without an account.</p>
+                    <h2 data-i18n="quiz.saveTitle">Want an account?</h2>
+                    <p data-i18n="quiz.saveText">Your progress is saved in this browser. Create an account or sign in if you want a personal greeting and quick access from any visit.</p>
                     <div class="panel-actions">
-                        <button type="button" class="btn btn-primary" onclick="openAccountPage('signup')">Create Account</button>
-                        <button type="button" class="btn btn-secondary" onclick="openAccountPage('signin')">Sign In</button>
-                        <button type="button" class="text-button" id="skip-save-prompt">No thanks, keep practicing</button>
+                        <button type="button" class="btn btn-primary" onclick="openAccountPage('signup')" data-i18n="quiz.createAccount">Create Account</button>
+                        <button type="button" class="btn btn-secondary" onclick="openAccountPage('signin')" data-i18n="quiz.signIn">Sign In</button>
+                        <button type="button" class="text-button" id="skip-save-prompt" data-i18n="quiz.noThanks">No thanks, keep practicing</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mock exam -->
+            <section class="panel quiz-mode" id="mode-exam" hidden>
+                <div class="exam-intro" id="exam-intro">
+                    <h2 data-i18n="exam.title">Missouri Mock Written Exam</h2>
+                    <ul class="exam-rules">
+                        <li data-i18n="exam.rule1"><strong>25</strong> multiple-choice questions, picked at random</li>
+                        <li data-i18n="exam.rule2">You need <strong>20 correct (80%)</strong> to pass, the same as the real test</li>
+                        <li data-i18n="exam.rule3">You will not see the answers until the end</li>
+                        <li data-i18n="exam.rule4">A timer runs so you can see how long you take</li>
+                    </ul>
+                    <div class="panel-actions">
+                        <button type="button" class="btn btn-primary" id="start-exam" data-i18n="exam.start">Start Mock Exam</button>
+                    </div>
+                    <p class="exam-best" id="exam-best"></p>
+                </div>
+
+                <div class="exam-running" id="exam-running" hidden>
+                    <div class="exam-topbar">
+                        <strong id="exam-progress-label">Question 1 of 25</strong>
+                        <span class="status-label" id="exam-timer">⏱ 0:00</span>
+                    </div>
+                    <div class="progress-track"><span id="exam-progress-fill"></span></div>
+                    <div id="exam-question-area"></div>
+                    <p id="exam-message" role="status" aria-live="polite"></p>
+                    <div class="panel-actions">
+                        <button type="button" class="btn btn-primary" id="exam-next" data-i18n="exam.next">Next Question</button>
+                        <button type="button" class="btn btn-ghost" id="exam-quit" data-i18n="exam.quit">Quit Exam</button>
+                    </div>
+                </div>
+
+                <div class="exam-results" id="exam-results" hidden>
+                    <div class="exam-verdict" id="exam-verdict"></div>
+                    <div class="exam-stats" id="exam-stats"></div>
+                    <h3 data-i18n="exam.byChapter">How you did by chapter</h3>
+                    <div id="exam-breakdown"></div>
+                    <h3 data-i18n="exam.missedTitle">Questions you missed</h3>
+                    <div id="exam-missed"></div>
+                    <div class="panel-actions">
+                        <button type="button" class="btn btn-primary" id="exam-retake" data-i18n="exam.retake">Take Another Exam</button>
+                        <button type="button" class="btn btn-secondary" onclick="showPage('results')" data-i18n="exam.seeProgress">See My Progress</button>
+                        <a class="btn btn-ghost" href="https://forms.gle/7jKjTgARsEEyJ7Lg6" target="_blank" rel="noopener" data-i18n="fb.websiteButton">💬 Give feedback on the website</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sign quiz -->
+            <section class="panel quiz-mode" id="mode-signs" hidden>
+                <div class="sign-intro" id="sign-intro">
+                    <h2 data-i18n="signs.title">Road Sign Quiz</h2>
+                    <p data-i18n="signs.intro">You will see 10 signs and signals. Pick what each one means.</p>
+                    <div class="sign-preview" aria-hidden="true">
+                        <img src="images/stop.svg" alt=""><img src="images/yield.svg" alt=""><img src="images/railroad.svg" alt=""><img src="images/signs/merge.png" alt="">
+                    </div>
+                    <div class="panel-actions">
+                        <button type="button" class="btn btn-primary" id="start-signs" data-i18n="signs.start">Start Sign Quiz</button>
+                    </div>
+                </div>
+
+                <div class="sign-running" id="sign-running" hidden>
+                    <div class="exam-topbar">
+                        <strong id="sign-progress-label">Sign 1 of 10</strong>
+                        <span class="status-label score-label" id="sign-score">0 correct</span>
+                    </div>
+                    <div class="progress-track"><span id="sign-progress-fill"></span></div>
+                    <div class="sign-card">
+                        <img id="sign-image" src="" alt="">
+                    </div>
+                    <div id="sign-options"></div>
+                    <p id="sign-feedback" role="status" aria-live="polite"></p>
+                    <div class="panel-actions">
+                        <button type="button" class="btn btn-primary" id="sign-next" hidden data-i18n="signs.next">Next Sign</button>
+                    </div>
+                </div>
+
+                <div class="sign-results" id="sign-results" hidden>
+                    <div class="exam-verdict" id="sign-verdict"></div>
+                    <div class="panel-actions">
+                        <button type="button" class="btn btn-primary" id="sign-retake" data-i18n="signs.retake">Play Again</button>
+                        <button type="button" class="btn btn-secondary" onclick="openQuizMode('exam')" data-i18n="signs.tryExam">Try a Mock Exam</button>
                     </div>
                 </div>
             </section>
         </section>
 
+        <!-- ================= RESULTS ================= -->
         <section class="page" id="results">
             <div class="page-heading">
-                <p class="eyebrow">YOUR PROGRESS</p>
-                <h1>Results</h1>
-                <p>Here is how you are doing with your quiz questions.</p>
+                <p class="eyebrow" data-i18n="results.eyebrow">YOUR PROGRESS</p>
+                <h1 data-i18n="results.title">Results</h1>
+                <p data-i18n="results.intro">Your progress is saved in this browser.</p>
             </div>
+
+            <section class="panel readiness-panel">
+                <div class="readiness-ring" id="readiness-ring" style="--value: 0">
+                    <span id="readiness-value">0%</span>
+                </div>
+                <div>
+                    <p class="eyebrow" data-i18n="results.readyEyebrow">READINESS METER</p>
+                    <h2 id="readiness-title">Let's get started</h2>
+                    <p id="readiness-text">Answer some questions or take a mock exam to see how ready you are.</p>
+                </div>
+            </section>
 
             <div class="results-grid">
                 <article class="stat-card">
                     <div class="stat-icon">📈</div>
-                    <h3>Overall Score</h3>
+                    <h3 data-i18n="results.overall">Quiz Accuracy</h3>
                     <p class="stat-value" id="result-score">0%</p>
-                    <p>Your percentage of correct answers.</p>
+                    <p data-i18n="results.overallText">Your percentage of correct practice answers.</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">🏁</div>
+                    <h3 data-i18n="results.bestExam">Best Mock Exam</h3>
+                    <p class="stat-value" id="result-best-exam">–</p>
+                    <p id="result-exams-taken">No exams taken yet.</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <h3 data-i18n="results.streak">Study Streak</h3>
+                    <p class="stat-value" id="result-streak">0</p>
+                    <p data-i18n="results.streakText">Days in a row you have studied.</p>
                 </article>
 
                 <article class="stat-card">
                     <div class="stat-icon">📝</div>
-                    <h3>Questions Completed</h3>
+                    <h3 data-i18n="results.completed">Questions Answered</h3>
                     <p class="stat-value" id="result-completed">0</p>
-                    <p>Total questions answered.</p>
+                    <p data-i18n="results.completedText">Total practice and exam answers.</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">📖</div>
+                    <h3 data-i18n="results.chapters">Chapters Read</h3>
+                    <p class="stat-value" id="result-chapters">0 / 16</p>
+                    <p data-i18n="results.chaptersText">Driver Guide chapters you have read.</p>
                 </article>
 
                 <article class="stat-card">
                     <div class="stat-icon">🔁</div>
-                    <h3>Questions to Review</h3>
+                    <h3 data-i18n="results.missed">Questions to Review</h3>
                     <p class="stat-value" id="result-missed">0</p>
-                    <p>Questions still be saved for practice.</p>
+                    <p data-i18n="results.missedText">Missed questions saved for practice.</p>
                 </article>
             </div>
 
             <section class="panel">
-                <h2>Keep Practicing</h2>
-                <p>Your missed questions can help you decide what to study next.</p>
-                <div class="panel-actions">
-                    <button class="btn btn-primary"
-                        onclick="continueTo('quiz')">Take Another Quiz</button>
-                    <button class="btn btn-secondary"
-                        onclick="continueTo('game')">Review Missed Questions</button>
+                <div class="panel-heading">
+                    <h2 data-i18n="results.chartTitle">Mock Exam Scores</h2>
+                    <span class="status-label" data-i18n="results.chartPass">Pass line: 80%</span>
                 </div>
+                <div id="exam-chart"></div>
+            </section>
+
+            <section class="panel">
+                <h2 data-i18n="results.weakTitle">Topics to Work On</h2>
+                <div id="weak-topics"></div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <h2 data-i18n="results.badgesTitle">Badges</h2>
+                    <span class="status-label" id="badge-count">0 of 8</span>
+                </div>
+                <div class="badge-grid" id="badge-grid"></div>
+            </section>
+
+<section class="feedback-panel">
+                <div class="feedback-text">
+                    <p class="eyebrow" data-i18n="fb.eyebrow">FEEDBACK</p>
+                    <h2 data-i18n="fb.title">Tell us what you think</h2>
+                    <p data-i18n="fb.text">Pick the one that matches what you tried. It only takes a few minutes and helps us make RoadReady better.</p>
+                </div>
+                <div class="feedback-buttons">
+                    <a class="btn btn-primary" href="https://forms.gle/7jKjTgARsEEyJ7Lg6" target="_blank" rel="noopener" data-i18n="fb.website">🌐 I used the website</a>
+                    <a class="btn btn-primary" href="https://forms.gle/vnrv4G1v3NwZWDScA" target="_blank" rel="noopener" data-i18n="fb.game">🚗 I played the game</a>
+                    <a class="btn btn-primary" href="https://forms.gle/1kHHcR9DFPDFv3so9" target="_blank" rel="noopener" data-i18n="fb.both">⭐ I did both</a>
+                    <a class="feedback-general" href="https://forms.gle/uk5MbVb4SBqwWAuy8" target="_blank" rel="noopener" data-i18n="fb.general">Just have general feedback? Tell us here →</a>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2 data-i18n="results.keepTitle">Keep Practicing</h2>
+                <p data-i18n="results.keepText">Your missed questions can help you decide what to study next. The Missouri written test needs 20 out of 25 correct (80%) to pass.</p>
+                <div class="panel-actions">
+                    <button class="btn btn-primary" onclick="openQuizMode('exam')" data-i18n="results.takeExam">Take a Mock Exam</button>
+                    <button class="btn btn-secondary" onclick="continueTo('game')" data-i18n="results.reviewMissed">Review Missed Questions</button>
+                    <button class="btn btn-secondary" onclick="continueTo('resources')" data-i18n="results.reread">Reread the Guide</button>
+                    <button type="button" class="btn btn-ghost reset-trigger" data-reset-status="results-reset-status" data-reset-all="true" data-i18n="results.resetAll">Reset All Progress</button>
+                </div>
+                <p class="reset-status" id="results-reset-status" role="status" aria-live="polite"></p>
             </section>
         </section>
 
+        <!-- ================= LOGIN ================= -->
         <section class="page" id="login">
             <div class="login-layout">
                 <div class="login-intro">
-                    <p class="eyebrow">WELCOME TO ROADREADY</p>
-                    <h1>Save your progress when you're ready.</h1>
-                    <p>You can practice and take quizzes without an account. Sign in or create an account only if you want to save scores and review missed questions.</p>
+                    <p class="eyebrow" data-i18n="login.eyebrow">WELCOME TO ROADREADY</p>
+                    <h1 data-i18n="login.title">Make RoadReady yours.</h1>
+                    <p data-i18n="login.intro">You can practice and take quizzes without an account. Sign in or create one if you want a personal welcome every time you visit.</p>
                     <div class="login-road">🚗　🛣️</div>
                 </div>
                 <div class="login-card">
                     <div class="account-tabs">
-                        <button type="button" class="account-tab active" id="show-signin">Sign In</button>
-                        <button type="button" class="account-tab" id="show-signup">Sign Up</button>
+                        <button type="button" class="account-tab active" id="show-signin" data-i18n="login.tabSignin">Sign In</button>
+                        <button type="button" class="account-tab" id="show-signup" data-i18n="login.tabSignup">Sign Up</button>
                     </div>
                     <h2 id="account-title">Welcome back</h2>
-                    <p id="account-description">Sign in to save your quiz scores and missed questions.</p>
+                    <p id="account-description">Sign in to your RoadReady account.</p>
                     <form id="login-form">
                         <div class="form-group" id="name-field" hidden>
-                            <label for="account-name">Name</label>
-                            <input type="text" id="account-name" name="name" placeholder="Your name" autocomplete="name">
+                            <label for="account-name" data-i18n="login.name">Name</label>
+                            <input type="text" id="account-name" name="name" placeholder="Your name" data-i18n-placeholder="login.namePlaceholder" autocomplete="name">
                         </div>
                         <div class="form-group">
-                            <label for="email">Email address</label>
+                            <label for="email" data-i18n="login.email">Email address</label>
                             <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
                         </div>
                         <div class="form-group">
-                            <label for="password">Password</label>
-                            <input type="password" id="password" name="password" placeholder="At least 6 characters" minlength="6" autocomplete="current-password" required>
+                            <label for="password" data-i18n="login.password">Password</label>
+                            <input type="password" id="password" name="password" placeholder="At least 8 characters" data-i18n-placeholder="login.passwordPlaceholder" minlength="8" maxlength="72" autocomplete="current-password" required>
                         </div>
                         <button type="submit" class="btn btn-primary login-submit" id="account-submit">Sign In</button>
                     </form>
-                    <p id="login-message" role="status" aria-live="polite"></p>                    
-                    <button type="button" class="text-button" onclick="showPage('home')">Continue without an account</button>
+                    <p id="login-message" role="status" aria-live="polite"></p>
+                    <button type="button" class="text-button" onclick="showPage('home')" data-i18n="login.continue">Continue without an account</button>
                 </div>
             </div>
         </section>
@@ -342,11 +585,18 @@
 
     <footer class="site-footer">
         <div class="footer-content">
-            <a href="#" class="footer-brand"
-                onclick="showPage('home'); return false;">🚗 RoadReady</a>
-            <p>Built to make driving practice easier to navigate.</p>
-            <p class="footer-note">© 2026 RoadReady.</p>
+            <a href="#" class="footer-brand" onclick="showPage('home'); return false;">🚗 RoadReady</a>
+            <p data-i18n="footer.tagline">Missouri driver's exam practice, built on the Missouri Driver Guide.</p>
+            <p class="footer-feedback">💬 <a href="https://forms.gle/uk5MbVb4SBqwWAuy8" target="_blank" rel="noopener" data-i18n="fb.footer">Send us feedback</a></p>
+            <p class="footer-note" data-i18n="footer.note">
+                Study content is based on the Missouri Department of Revenue Driver Guide. Laws change and vary by state;
+                always check <a href="https://dor.mo.gov/" target="_blank" rel="noopener">dor.mo.gov</a> for the latest rules.
+                © 2026 RoadReady.
+            </p>
         </div>
     </footer>
+
+    <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 </body>
 </html>

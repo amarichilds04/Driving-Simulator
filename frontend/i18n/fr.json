@@ -1,0 +1,917 @@
+{
+ "ui": {
+  "nav.skip": "Aller au contenu principal",
+  "brand.state": "Missouri",
+  "nav.home": "Accueil",
+  "nav.resources": "Ressources",
+  "nav.practice": "Entraînement",
+  "nav.quiz": "Quiz",
+  "nav.game": "Jeu",
+  "nav.results": "Résultats",
+  "nav.signin": "Connexion / Inscription",
+  "nav.language": "Langue",
+  "nav.label": "Navigation principale",
+  "nav.signout": "Se déconnecter",
+  "home.eyebrow": "PRÉPARATION AU PERMIS DU MISSOURI",
+  "home.title": "Préparez-vous à prendre la route au Missouri.",
+  "home.intro": "Lisez le guide du conducteur du Missouri, révisez avec des fiches, faites des quiz et essayez le jeu de conduite avant de passer vos examens écrit et pratique pour de vrai !",
+  "home.readGuide": "Lire le guide",
+  "home.startPracticing": "Commencer l'entraînement",
+  "home.takeExam": "Passer un examen blanc",
+  "home.cardTitle": "Votre route vers le permis",
+  "home.cardText": "Choisissez une section pour commencer.",
+  "home.moTitle": "Conçu pour les conducteurs du Missouri",
+  "home.moText": "Tout le contenu de RoadReady s'appuie sur le <strong>guide du conducteur du Missouri</strong> officiel, publié par le Département du Revenu du Missouri. Il correspond donc à ce qui tombe à l'examen écrit du Missouri. La plupart de ces connaissances sont utiles partout, mais certaines lois (limitations de vitesse, âge du permis, frais, taux d'alcool) peuvent être différentes dans d'autres États.",
+  "home.dashEyebrow": "VOTRE TABLEAU DE BORD",
+  "home.dashTitle": "Où voulez-vous aller ?",
+  "home.dashText": "Nouveau ici ? Commencez par le guide, puis entraînez-vous, puis testez-vous.",
+  "home.aboutLabel": "À propos de ce site",
+  "home.readiness": "Vous êtes prêt à {n} % pour l'examen écrit du Missouri.",
+  "card.resources.title": "Ressources",
+  "card.resources.text": "Lisez le guide du conducteur du Missouri avant de vous entraîner.",
+  "card.resources.button": "Ouvrir les ressources →",
+  "card.practice.title": "Entraînement",
+  "card.practice.text": "Révisez avec des fiches et revoyez les questions ratées.",
+  "card.practice.button": "Ouvrir l'entraînement →",
+  "card.quiz.title": "Quiz",
+  "card.quiz.text": "Entraînez-vous par chapitre ou passez un examen blanc complet de 25 questions.",
+  "card.quiz.button": "Ouvrir le quiz →",
+  "card.signs.title": "Panneaux routiers",
+  "card.signs.text": "Regardez un panneau et choisissez sa signification. Combien en trouverez-vous ?",
+  "card.signs.button": "Lancer le quiz des panneaux →",
+  "card.game.title": "Jeu de conduite",
+  "card.game.text": "Mettez les règles en pratique au volant.",
+  "card.game.button": "Ouvrir le jeu →",
+  "card.results.title": "Résultats",
+  "card.results.text": "Suivez vos progrès, vos badges et votre niveau de préparation.",
+  "card.results.button": "Voir les résultats →",
+  "res.eyebrow": "RESSOURCES D'ÉTUDE",
+  "res.title": "Guide du conducteur du Missouri",
+  "res.intro": "Lisez-le avant de vous entraîner. L'examen écrit du Missouri compte 25 questions à choix multiples (il faut 20 bonnes réponses pour réussir), et toutes les questions viennent de ce guide.",
+  "res.note": "Voici le guide officiel du Département du Revenu du Missouri. Les chapitres sur la conduite prudente s'appliquent partout, mais les règles propres au Missouri (permis, frais, limitations de vitesse, points, assurance) peuvent varier dans d'autres États. Pour la version la plus récente, consultez <a href=\"https://dor.mo.gov/\" target=\"_blank\" rel=\"noopener\">dor.mo.gov</a>.",
+  "res.englishOnly": "Le guide du conducteur n'existe qu'en anglais. Le reste du site est traduit.",
+  "res.progressHint": "Un chapitre est coché une fois que vous l'avez parcouru en entier.",
+  "res.openPdf": "Ouvrir le PDF original",
+  "res.goPractice": "Lecture terminée ? Passer à l'entraînement →",
+  "res.loading": "Chargement du guide du conducteur…",
+  "res.backToTop": "↑ Retour aux chapitres",
+  "res.loadError": "Impossible de charger le guide du conducteur.",
+  "res.progress": "{n} chapitres lus sur {total}",
+  "res.chapterDone": "Terminé : {chapter}",
+  "prac.eyebrow": "ESPACE D'ENTRAÎNEMENT",
+  "prac.title": "Entraînement",
+  "prac.intro": "Utilisez ces fiches pour réviser le code de la route du Missouri. Vous pouvez étudier sans créer de compte.",
+  "prac.flashTitle": "Fiches de conduite",
+  "prac.flashText": "Révisez 44 sujets pour vous préparer à l'examen du permis du Missouri.",
+  "prac.topic": "SUJET",
+  "prac.hintFront": "Cliquez sur la fiche pour voir la définition",
+  "prac.definition": "DÉFINITION",
+  "prac.hintBack": "Cliquez sur la fiche pour voir le sujet",
+  "prac.previous": "Précédent",
+  "prac.shuffle": "Mélanger",
+  "prac.next": "Suivant",
+  "prac.reviewTitle": "Questions à revoir",
+  "prac.reviewText": "Les questions ratées pendant un quiz apparaîtront ici pour que vous puissiez réessayer.",
+  "prac.startQuiz": "Commencer un quiz",
+  "prac.cardCount": "Fiche {n} sur {total}",
+  "prac.cardAriaFront": "Fiche : {name}. Cliquez pour voir la définition.",
+  "prac.cardAriaBack": "Fiche : {name}. Cliquez pour voir le sujet.",
+  "prac.missedCount": "Questions : {n}",
+  "prac.noMissed": "Vous n'avez encore raté aucune question. Continuez comme ça !",
+  "prac.yourAnswer": "Votre réponse : {answer}",
+  "prac.correctAnswer": "Bonne réponse : {answer}",
+  "prac.notAvailable": "Aucune réponse",
+  "prac.tryQuestion": "Essayer cette question",
+  "game.eyebrow": "EXPÉRIENCE INTERACTIVE",
+  "game.title": "Road Ready : simulateur de conduite",
+  "game.intro": "Jouez au jeu de conduite ci-dessous. Aucun compte n'est nécessaire.",
+  "game.back": "Retour à l'entraînement",
+  "game.scoreSaved": "Score enregistré sur votre compte !",
+  "game.scoreError": "Impossible d'enregistrer votre score.",
+  "quiz.eyebrow": "CENTRE DE QUIZ",
+  "quiz.title": "Quiz de conduite",
+  "quiz.intro": "Les questions suivent le modèle de l'examen écrit du Missouri. Choisissez un mode ci-dessous.",
+  "quiz.modesLabel": "Modes de quiz",
+  "quiz.tabPractice": "Quiz d'entraînement",
+  "quiz.tabPracticeSub": "Une question à la fois, avec les réponses",
+  "quiz.tabExam": "Examen blanc",
+  "quiz.tabExamSub": "25 questions, comme le vrai examen",
+  "quiz.tabSigns": "Panneaux",
+  "quiz.tabSignsSub": "Que signifie ce panneau ?",
+  "quiz.chapterLabel": "Étudier par chapitre",
+  "quiz.submit": "Valider",
+  "quiz.nextQuestion": "Question suivante",
+  "quiz.skip": "Passer la question",
+  "quiz.review": "Revoir l'entraînement",
+  "quiz.resetScore": "Réinitialiser le score",
+  "quiz.shortcuts": "Astuce : appuyez sur 1–4 pour choisir, Entrée pour valider, S pour passer.",
+  "quiz.saveTitle": "Envie d'un compte ?",
+  "quiz.saveText": "Votre progression est enregistrée dans ce navigateur. Créez un compte ou connectez-vous pour un accueil personnalisé à chaque visite.",
+  "quiz.createAccount": "Créer un compte",
+  "quiz.signIn": "Se connecter",
+  "quiz.noThanks": "Non merci, je continue",
+  "quiz.readMore": "📖 En savoir plus : {chapter}",
+  "quiz.allChapters": "Tous les chapitres ({n} questions)",
+  "quiz.chapterOption": "{chapter} ({n})",
+  "quiz.loadError": "Impossible de charger les questions pour le moment. Actualisez la page et réessayez.",
+  "quiz.score": "Score : {correct} / {total}",
+  "quiz.selectFirst": "Choisissez d'abord une réponse.",
+  "quiz.correct": "Bonne réponse !",
+  "quiz.incorrect": "Mauvaise réponse. La bonne réponse est « {answer} ».",
+  "quiz.skipped": "Question passée. Elle ne compte pas dans votre score.",
+  "exam.title": "Examen écrit blanc du Missouri",
+  "exam.rule1": "<strong>25</strong> questions à choix multiples, tirées au hasard",
+  "exam.rule2": "Il faut <strong>20 bonnes réponses (80 %)</strong> pour réussir, comme au vrai examen",
+  "exam.rule3": "Vous ne verrez les réponses qu'à la fin",
+  "exam.rule4": "Un chronomètre tourne pour voir combien de temps vous mettez",
+  "exam.start": "Commencer l'examen blanc",
+  "exam.next": "Question suivante",
+  "exam.quit": "Quitter l'examen",
+  "exam.byChapter": "Vos résultats par chapitre",
+  "exam.missedTitle": "Questions ratées",
+  "exam.retake": "Passer un autre examen",
+  "exam.seeProgress": "Voir ma progression",
+  "exam.bestSoFar": "Votre meilleur score : {correct}/{total}",
+  "exam.progress": "Question {n} sur {total}",
+  "exam.finish": "Terminer l'examen",
+  "exam.passed": "Réussi !",
+  "exam.failed": "Pas encore",
+  "exam.passedText": "Il fallait {need} sur {total}. Belle conduite !",
+  "exam.failedText": "Il faut {need} sur {total} pour réussir. Revoyez les chapitres ci-dessous et réessayez.",
+  "exam.statScore": "Bonnes réponses",
+  "exam.statPercent": "Score",
+  "exam.statTime": "Temps",
+  "exam.otherTopics": "Autres sujets",
+  "exam.noneMissed": "Aucune erreur. Impressionnant !",
+  "signs.title": "Quiz des panneaux routiers",
+  "signs.intro": "Vous verrez 10 panneaux et feux. Choisissez la signification de chacun.",
+  "signs.start": "Lancer le quiz des panneaux",
+  "signs.next": "Panneau suivant",
+  "signs.retake": "Rejouer",
+  "signs.tryExam": "Passer un examen blanc",
+  "signs.progress": "Panneau {n} sur {total}",
+  "signs.score": "Bonnes réponses : {n}",
+  "signs.imageAlt": "Un panneau ou un feu de signalisation. Que signifie-t-il ?",
+  "signs.right": "Bonne réponse !",
+  "signs.wrong": "Pas tout à fait. Il signifie : {answer}",
+  "signs.finish": "Voir les résultats",
+  "signs.result": "Vous avez trouvé {n} panneaux sur {total}",
+  "signs.perfect": "Parfait ! Vous connaissez vos panneaux.",
+  "signs.keepGoing": "Le chapitre 7 du guide traite des panneaux et des feux. Réessayez !",
+  "results.eyebrow": "VOTRE PROGRESSION",
+  "results.title": "Résultats",
+  "results.intro": "Votre progression est enregistrée dans ce navigateur.",
+  "results.readyEyebrow": "NIVEAU DE PRÉPARATION",
+  "results.overall": "Précision aux quiz",
+  "results.overallText": "Votre pourcentage de bonnes réponses à l'entraînement.",
+  "results.bestExam": "Meilleur examen blanc",
+  "results.streak": "Série d'étude",
+  "results.streakText": "Nombre de jours d'étude d'affilée.",
+  "results.completed": "Questions répondues",
+  "results.completedText": "Total des réponses à l'entraînement et aux examens.",
+  "results.chapters": "Chapitres lus",
+  "results.chaptersText": "Chapitres du guide du conducteur que vous avez lus.",
+  "results.missed": "Questions à revoir",
+  "results.missedText": "Questions ratées gardées pour l'entraînement.",
+  "results.chartTitle": "Scores aux examens blancs",
+  "results.chartPass": "Seuil de réussite : 80 %",
+  "results.weakTitle": "Sujets à travailler",
+  "results.badgesTitle": "Badges",
+  "results.keepTitle": "Continuez à vous entraîner",
+  "results.keepText": "Vos questions ratées vous aident à choisir quoi étudier ensuite. Pour réussir l'examen écrit du Missouri, il faut 20 bonnes réponses sur 25 (80 %).",
+  "results.takeExam": "Passer un examen blanc",
+  "results.reviewMissed": "Revoir les questions ratées",
+  "results.reread": "Relire le guide",
+  "results.resetAll": "Effacer toute la progression",
+  "results.examsTaken": "{n} passés, {passed} réussis",
+  "results.noExams": "Aucun examen passé pour l'instant.",
+  "results.chartEmpty": "Passez un examen blanc pour voir vos scores ici.",
+  "results.weakEmpty": "Aucun point faible pour l'instant. Les questions ratées apparaîtront ici par chapitre.",
+  "results.weakMissed": "{wrong} réponses ratées sur {total}",
+  "results.badgeCount": "{n} sur {total}",
+  "login.eyebrow": "BIENVENUE SUR ROADREADY",
+  "login.title": "Faites de RoadReady votre espace.",
+  "login.intro": "Vous pouvez vous entraîner et faire des quiz sans compte. Connectez-vous ou créez-en un pour un accueil personnalisé à chaque visite.",
+  "login.tabSignin": "Connexion",
+  "login.tabSignup": "Inscription",
+  "login.name": "Nom",
+  "login.email": "Adresse e-mail",
+  "login.password": "Mot de passe",
+  "login.continue": "Continuer sans compte",
+  "login.namePlaceholder": "Votre nom",
+  "login.passwordPlaceholder": "Au moins 8 caractères",
+  "login.titleSignin": "Bon retour",
+  "login.titleSignup": "Créez votre compte",
+  "login.descSignin": "Connectez-vous à votre compte RoadReady.",
+  "login.descSignup": "Créez un compte pour que RoadReady vous accueille par votre nom.",
+  "login.submitSignin": "Se connecter",
+  "login.submitSignup": "Créer un compte",
+  "login.created": "Compte créé !",
+  "login.signedIn": "Connecté !",
+  "login.errInvalid": "E-mail ou mot de passe incorrect.",
+  "login.errExists": "Un compte existe déjà avec cet e-mail.",
+  "login.errFields": "Saisissez votre nom, votre e-mail et un mot de passe de 8 à 72 caractères.",
+  "login.errRequired": "L'e-mail et le mot de passe sont obligatoires.",
+  "login.errCreate": "Impossible de créer le compte. Veuillez réessayer.",
+  "login.errSignin": "Impossible de se connecter. Veuillez réessayer.",
+  "footer.tagline": "Entraînement au permis du Missouri, basé sur le guide du conducteur du Missouri.",
+  "footer.note": "Le contenu s'appuie sur le guide du conducteur du Département du Revenu du Missouri. Les lois changent et varient selon les États ; consultez toujours <a href=\"https://dor.mo.gov/\" target=\"_blank\" rel=\"noopener\">dor.mo.gov</a> pour les règles les plus récentes. © 2026 RoadReady.",
+  "meta.title": "RoadReady | Entraînement à la conduite au Missouri",
+  "chapter.label": "Chapitre {n} : {title}",
+  "theme.dark": "Passer en mode sombre",
+  "theme.light": "Passer en mode clair",
+  "account.welcomeName": "Bienvenue, {name} !",
+  "account.welcomeBack": "Bon retour !",
+  "account.homeHiName": "Bonjour {name} ! Content de vous revoir. Votre progression est enregistrée dans ce navigateur.",
+  "account.homeHi": "Bonjour ! Content de vous revoir. Votre progression est enregistrée dans ce navigateur.",
+  "reset.confirm": "Cliquez encore pour confirmer",
+  "reset.warn": "Cela efface votre score d'entraînement et vos questions ratées dans ce navigateur.",
+  "reset.warnAll": "Cela efface TOUTE votre progression dans ce navigateur : scores, examens, badges et chapitres lus.",
+  "reset.done": "Progression réinitialisée. On repart à zéro !",
+  "ready.none.title": "C'est parti",
+  "ready.none.text": "Répondez à quelques questions ou passez un examen blanc pour voir où vous en êtes.",
+  "ready.studying.title": "Continuez à étudier",
+  "ready.studying.text": "Vous avez de bonnes bases. Relisez les chapitres où vous faites le plus d'erreurs, puis passez un examen blanc.",
+  "ready.close.title": "Presque prêt",
+  "ready.close.text": "Vous y êtes presque. Réussissez quelques examens blancs d'affilée pour en être sûr.",
+  "ready.ready.title": "Prêt pour l'examen !",
+  "ready.ready.text": "Vos derniers scores sont solides. Gardez le rythme, et bonne chance pour le vrai examen !",
+  "badge.earned": "Badge obtenu : {name}",
+  "badge.unlocked": "Débloqué",
+  "badge.locked": "Verrouillé",
+  "badge.first-steps.name": "Premiers pas",
+  "badge.first-steps.desc": "Répondre à votre première question",
+  "badge.exam-ready.name": "Prêt pour l'examen",
+  "badge.exam-ready.desc": "Réussir un examen blanc",
+  "badge.hat-trick.name": "Coup du chapeau",
+  "badge.hat-trick.desc": "Réussir 3 examens blancs d'affilée",
+  "badge.perfect.name": "Sans faute",
+  "badge.perfect.desc": "Obtenir 25 sur 25 à un examen blanc",
+  "badge.sharp-eye.name": "Œil de lynx",
+  "badge.sharp-eye.desc": "Trouver tous les panneaux d'un quiz",
+  "badge.bookworm.name": "Rat de bibliothèque",
+  "badge.bookworm.desc": "Lire les 16 chapitres du guide",
+  "badge.on-a-roll.name": "Sur la lancée",
+  "badge.on-a-roll.desc": "Étudier 3 jours d'affilée",
+  "badge.master.name": "Maître des questions",
+  "badge.master.desc": "Répondre correctement à chaque question au moins une fois"
+ },
+ "chapters": {
+  "1": "Le permis de conduire du Missouri",
+  "2": "L'examen du permis",
+  "3": "Le code de la route",
+  "4": "Partager la route",
+  "5": "Le stationnement",
+  "6": "La conduite sur autoroute",
+  "7": "Marquage au sol, panneaux et feux de signalisation",
+  "8": "Conseils de conduite prudente au quotidien",
+  "9": "Conseils de conduite prudente en conditions particulières",
+  "10": "Alcool, drogues et conduite",
+  "11": "Le système de points",
+  "12": "Titre de propriété et immatriculation des véhicules",
+  "13": "L'assurance obligatoire",
+  "14": "Contrôles de sécurité et d'émissions et équipements obligatoires",
+  "15": "Les véhicules commerciaux",
+  "16": "Distractions au volant et appareils électroniques"
+ },
+ "signs": {
+  "stop": "Arrêtez-vous complètement, puis repartez seulement quand c'est sans danger.",
+  "yield": "Ralentissez et cédez le passage aux véhicules et aux piétons.",
+  "do-not-enter": "Sens interdit. Vous rouleriez à contresens.",
+  "no-right-on-red": "Vous ne pouvez pas tourner à droite tant que le feu est rouge.",
+  "railroad": "Passage à niveau devant. Ralentissez, regardez et écoutez si un train arrive.",
+  "pedestrian": "Attention aux personnes qui traversent la route.",
+  "speed-limit": "La vitesse maximale autorisée sur cette route.",
+  "flagger": "Signaleur devant dans une zone de travaux. Soyez prêt à vous arrêter.",
+  "flashing-red": "Arrêtez-vous complètement, comme à un panneau stop.",
+  "yellow-signal": "Le feu va passer au rouge. Arrêtez-vous si vous pouvez le faire sans danger.",
+  "double-yellow": "Dépassement interdit dans les deux sens.",
+  "road-work-ahead": "Travaux devant. Ralentissez et faites attention aux ouvriers.",
+  "merge": "Votre voie se termine. Rabattez-vous à gauche quand c'est sans danger.",
+  "right-lane-closed": "La voie de droite est fermée plus loin. Passez sur la voie de gauche.",
+  "slow-vehicles": "Véhicules lents devant.",
+  "handicapped-parking": "Stationnement réservé aux véhicules avec carte ou plaques pour personnes handicapées.",
+  "green-arrow": "Vous pouvez tourner dans le sens de la flèche. La circulation en face doit s'arrêter.",
+  "flashing-yellow-arrow": "Vous pouvez tourner à gauche, mais vous devez d'abord céder le passage aux véhicules en face et aux piétons."
+ },
+ "flashcards": {
+  "0": {
+   "name": "Passage à niveau sans barrières",
+   "meaning": "Ralentissez, regardez et écoutez si un train arrive, et cédez le passage à tout train. N'engagez jamais votre véhicule sur les voies si un train approche."
+  },
+  "1": {
+   "name": "Dépasser par l'accotement",
+   "meaning": "Ne dépassez pas un autre véhicule en roulant sur l'accotement. L'accotement n'est pas une voie de circulation normale."
+  },
+  "2": {
+   "name": "Sortie d'autoroute manquée",
+   "meaning": "Continuez jusqu'à la sortie suivante, quittez l'autoroute et suivez la route ou les panneaux pour retrouver votre itinéraire. Ne reculez jamais et ne vous arrêtez jamais sur l'autoroute pour rattraper une sortie manquée."
+  },
+  "3": {
+   "name": "Âge minimum du permis d'apprentissage",
+   "meaning": "L'âge minimum pour demander un permis d'apprentissage au Missouri est de 15 ans. Vérifiez les exigences actuelles du Missouri avant de faire la demande."
+  },
+  "4": {
+   "name": "Frais du permis d'apprentissage",
+   "meaning": "Les frais du permis d'apprentissage sont de 3,50 $. Les frais peuvent changer : vérifiez le montant actuel auprès du Département du Revenu du Missouri."
+  },
+  "5": {
+   "name": "Rappel de renouvellement du permis",
+   "meaning": "Le rappel de renouvellement est envoyé à l'adresse la plus récente de votre dossier de conducteur. Tenez votre adresse à jour auprès de l'État."
+  },
+  "6": {
+   "name": "Âge du permis d'apprentissage moto",
+   "meaning": "15 ans et demi est l'âge minimum pour un permis d'apprentissage moto."
+  },
+  "7": {
+   "name": "Restrictions du permis intermédiaire",
+   "meaning": "Il y en a 3 : porter votre ceinture, veiller à ce que les passagers respectent les règles sur la ceinture, et respecter l'interdiction de conduire de 1 h à 5 h. Des exceptions peuvent s'appliquer."
+  },
+  "8": {
+   "name": "Inscription comme donneur d'organes",
+   "meaning": "On peut s'inscrire comme donneur d'organes au moment du permis de conduire ou par d'autres moyens d'inscription reconnus."
+  },
+  "9": {
+   "name": "Où passer l'examen du permis du Missouri",
+   "meaning": "Vous pouvez passer l'examen dans un centre d'examen de la Missouri State Highway Patrol (police routière de l'État). Consultez le site officiel pour les adresses et les détails."
+  },
+  "10": {
+   "name": "Contrôle du véhicule avant l'examen pratique",
+   "meaning": "Avant l'examen pratique, vérifiez que le véhicule a l'équipement obligatoire et peut rouler en sécurité : phares, clignotants, pneus, freins, ceintures et autres équipements obligatoires."
+  },
+  "11": {
+   "name": "Échouer trois fois à l'examen pratique",
+   "meaning": "Suivez les instructions de l'examinateur sur la façon de repasser l'examen et sur les exigences supplémentaires après plusieurs échecs."
+  },
+  "12": {
+   "name": "Deux lignes jaunes continues",
+   "meaning": "Deux lignes centrales jaunes continues signifient que vous ne devez pas les franchir pour dépasser. Respectez les règles de virage et le marquage au sol applicables."
+  },
+  "13": {
+   "name": "Limitations de vitesse sur les autoroutes du Missouri",
+   "meaning": "Un minimum de 40 mph et un maximum de 70 mph. Respectez toujours les panneaux et toute limitation qui s'applique à votre véhicule ou à la route."
+  },
+  "14": {
+   "name": "Feu rouge clignotant",
+   "meaning": "Un feu rouge clignotant signifie qu'il faut s'arrêter complètement, comme à un panneau stop. Vérifiez les piétons et la circulation, puis repartez seulement quand c'est sûr et autorisé."
+  },
+  "15": {
+   "name": "Feu jaune",
+   "meaning": "Un feu jaune fixe prévient que le feu va passer au rouge. Arrêtez-vous si vous pouvez le faire sans danger ; n'accélérez pas pour passer avant le rouge."
+  },
+  "16": {
+   "name": "Panneau de vitesse conseillée",
+   "meaning": "Ce panneau indique une vitesse conseillée pour un virage. Il invite les conducteurs à ralentir selon l'état de la route ; ce n'est pas forcément la même chose que la limitation de vitesse affichée."
+  },
+  "17": {
+   "name": "À l'approche d'un passage à niveau",
+   "meaning": "Ralentissez à l'approche des voies, regardez et écoutez si un train arrive, et soyez prêt à vous arrêter. Ne vous engagez jamais sur les voies sans assez de place pour les traverser complètement."
+  },
+  "18": {
+   "name": "Panneaux de zone de travaux",
+   "meaning": "Les panneaux de travaux signalent des chantiers ou des conditions de circulation modifiées : voies fermées, ouvriers, chaussée irrégulière ou circulation lente. Ralentissez et suivez les indications."
+  },
+  "19": {
+   "name": "Panneau « No Right on Red »",
+   "meaning": "Ne tournez pas à droite tant que le feu est rouge. Attendez le vert et tournez quand c'est sans danger."
+  },
+  "20": {
+   "name": "Véhicules d'urgence",
+   "meaning": "Quand un véhicule d'urgence approche avec ses signaux d'alerte, cédez-lui le passage en sécurité et laissez-lui la place de passer. Suivez les règles pour vous ranger et vous arrêter."
+  },
+  "21": {
+   "name": "Après l'arrêt pour un bus scolaire",
+   "meaning": "Après vous être arrêté pour un bus scolaire, faites très attention aux enfants qui traversent ou marchent près de la route. Ne repartez que lorsque c'est sans danger et que les règles sur les bus scolaires le permettent."
+  },
+  "22": {
+   "name": "Distance pour mettre le clignotant",
+   "meaning": "Vous devez mettre le clignotant au moins 100 pieds (environ 30 m) avant de tourner. Signalez assez tôt pour prévenir les autres usagers."
+  },
+  "23": {
+   "name": "Place de stationnement pour personnes handicapées",
+   "meaning": "Un véhicule ne peut utiliser une place réservée que s'il affiche l'autorisation requise et que la place est utilisée selon les règles. Déposer ou prendre quelqu'un n'autorise pas à lui seul un stationnement non autorisé."
+  },
+  "24": {
+   "name": "Se garer en descente sur une rue à double sens",
+   "meaning": "En descente, tournez les roues avant vers le trottoir ou le bord droit de la route. Ainsi, le véhicule roulera vers le trottoir si les freins lâchent."
+  },
+  "25": {
+   "name": "Feu vert",
+   "meaning": "Le feu vert vous permet d'avancer seulement si l'intersection est dégagée. Cédez le passage aux piétons et aux véhicules prioritaires, et ne vous engagez pas si la circulation bloque l'intersection."
+  },
+  "26": {
+   "name": "Jeter des déchets",
+   "meaning": "Ne jetez pas de déchets ni d'objets depuis votre véhicule ; cela peut créer des dangers et entraîner des sanctions."
+  },
+  "27": {
+   "name": "Distance de freinage d'un semi-remorque chargé",
+   "meaning": "Un semi-remorque chargé a besoin de jusqu'à 400 pieds (environ 120 m) pour s'arrêter à 55 mph. Les gros véhicules ont besoin de beaucoup plus de distance que les voitures, alors ne vous rabattez pas devant eux."
+  },
+  "28": {
+   "name": "La « No-Zone » des camions et des bus",
+   "meaning": "La No-Zone est un grand angle mort autour d'un camion ou d'un bus où le conducteur risque de ne pas vous voir. Ne restez pas à côté ou juste derrière les gros véhicules, et laissez beaucoup de place pour les dépasser."
+  },
+  "29": {
+   "name": "Ceintures et sièges pour enfants",
+   "meaning": "Respectez les règles du Missouri sur la ceinture et utilisez le siège ou le dispositif de retenue adapté aux enfants, comme l'exige la loi."
+  },
+  "30": {
+   "name": "Être suivi de trop près",
+   "meaning": "Si un conducteur vous suit de trop près, restez calme, gardez une vitesse constante, laissez plus d'espace devant vous et laissez-le passer quand c'est sans danger. Évitez de freiner brusquement ou de chercher la confrontation."
+  },
+  "31": {
+   "name": "Assurance responsabilité civile",
+   "meaning": "L'assurance responsabilité civile aide à couvrir les blessures ou dégâts matériels dont vous êtes légalement responsable après un accident. Au Missouri, les propriétaires de véhicules doivent en général avoir la garantie financière obligatoire, sauf exception."
+  },
+  "32": {
+   "name": "Attestation d'assurance",
+   "meaning": "Gardez une attestation d'assurance valable sur vous chaque fois que vous conduisez. Vous devrez peut-être la montrer à la police ou la fournir après un accident."
+  },
+  "33": {
+   "name": "Ne pas payer les dégâts d'un accident",
+   "meaning": "Si vous ne payez pas les dégâts d'un accident, votre permis, vos plaques ou les deux peuvent être suspendus pendant un an lorsque vos obligations ne sont pas remplies. Le résultat exact dépend des exigences légales applicables."
+  },
+  "34": {
+   "name": "Déclarer un accident",
+   "meaning": "Un accident doit être déclaré quand un conducteur non assuré est impliqué et que les dégâts matériels dépassent 500 $, ou quand une personne est blessée ou tuée. Vérifiez les règles et délais actuels auprès des autorités du Missouri."
+  },
+  "35": {
+   "name": "SATOP",
+   "meaning": "SATOP signifie Substance Abuse Traffic Offender Program (programme pour les contrevenants routiers liés à l'alcool ou aux drogues). C'est un programme du Missouri sur la consommation de substances et les infractions routières."
+  },
+  "36": {
+   "name": "Coût de l'éthylotest anti-démarrage",
+   "meaning": "Le conducteur doit payer l'installation et le contrôle mensuel de l'éthylotest anti-démarrage. Cet appareil empêche le véhicule de démarrer s'il détecte de l'alcool au-dessus de la limite réglée."
+  },
+  "37": {
+   "name": "Taux d'alcool (BAC) pour les conducteurs adultes",
+   "meaning": "La limite est un taux d'alcool dans le sang (BAC) de 0,08 % ou plus. L'alcool peut altérer la conduite avant ce niveau, et d'autres règles peuvent s'appliquer à certains conducteurs."
+  },
+  "38": {
+   "name": "Lettre d'avertissement pour cumul de points",
+   "meaning": "Une lettre d'avertissement peut être envoyée après 4 points cumulés en 12 mois. Les points sur le permis peuvent entraîner d'autres conséquences si d'autres infractions suivent."
+  },
+  "39": {
+   "name": "Points sur le dossier de conducteur",
+   "meaning": "Le Missouri ajoute des points au dossier de conducteur pour certaines infractions routières. Trop de points peut mener à la suspension ou au retrait du permis : conduisez prudemment."
+  },
+  "40": {
+   "name": "FACT",
+   "meaning": "FACT signifie Failure to Appear in Court for Traffic violations (ne pas se présenter au tribunal pour des infractions routières). Ne pas répondre à une contravention peut avoir des conséquences sur votre droit de conduire."
+  },
+  "41": {
+   "name": "Teinte des vitres avant",
+   "meaning": "Pas plus de 65 % de lumière bloquée. Autrement dit, au moins 35 % de la lumière doit traverser la vitre. Vérifiez les règles actuelles du Missouri avant de teinter vos vitres."
+  },
+  "42": {
+   "name": "Cadre de plaque d'immatriculation",
+   "meaning": "Le cadre de plaque ne doit pas cacher les informations obligatoires, comme les lettres, chiffres ou autres marques d'identification. La plaque doit rester lisible."
+  },
+  "43": {
+   "name": "Délai pour le titre de propriété",
+   "meaning": "Vous devez faire établir le titre de propriété du véhicule dans les 30 jours suivant l'achat."
+  }
+ },
+ "questions": {
+  "railroad-crossing-no-gates": {
+   "question": "À l'approche d'un passage à niveau sans feux clignotants ni barrières, vous devez :",
+   "options": {
+    "a": "traverser les voies le plus vite possible.",
+    "b": "toujours vous arrêter.",
+    "c": "céder le passage à tous les trains au passage à niveau.",
+    "d": "accélérer pour passer avant le train."
+   },
+   "explanation": "Les trains sont prioritaires aux passages à niveau."
+  },
+  "passing-on-shoulder": {
+   "question": "Vous pouvez dépasser un autre véhicule en utilisant l'accotement :",
+   "options": {
+    "a": "quand le véhicule devant vous tourne à gauche.",
+    "b": "pour contourner un véhicule lent.",
+    "c": "il est interdit de dépasser par l'accotement.",
+    "d": "quand la circulation devant est bloquée sur 250 pieds."
+   },
+   "explanation": "Il est interdit de dépasser par l'accotement."
+  },
+  "missed-interstate-exit": {
+   "question": "Si vous manquez votre sortie sur une autoroute inter-États :",
+   "options": {
+    "a": "arrêtez-vous sur n'importe quelle voie",
+    "b": "prenez la sortie suivante et revenez à celle que vous avez manquée",
+    "c": "baissez la vitre et demandez de l'aide au conducteur d'à côté",
+    "d": "reculez sur l'autoroute"
+   },
+   "explanation": "Continuez jusqu'à la sortie suivante. Ne vous arrêtez jamais et ne reculez jamais sur une autoroute."
+  },
+  "instruction-permit-age": {
+   "question": "L'âge minimum pour obtenir un permis d'apprentissage est :",
+   "options": {
+    "a": "14 ans",
+    "b": "15 ans",
+    "c": "15 ans et demi",
+    "d": "16 ans"
+   },
+   "explanation": "L'âge minimum indiqué pour un permis d'apprentissage au Missouri est de 15 ans."
+  },
+  "instruction-permit-fee": {
+   "question": "Les frais d'un permis d'apprentissage sont de :",
+   "options": {
+    "a": "1,00 $",
+    "b": "2,00 $",
+    "c": "3,50 $",
+    "d": "4,00 $"
+   },
+   "explanation": "Vérifiez les frais actuels du Missouri pour connaître le montant le plus récent."
+  },
+  "license-renewal-reminder": {
+   "question": "Peu avant l'expiration de votre permis ou de votre carte d'identité, le Bureau des permis enverra une carte de rappel de renouvellement à :",
+   "options": {
+    "a": "l'adresse la plus récente de votre dossier de conducteur",
+    "b": "l'adresse de votre dernière demande",
+    "c": "l'adresse dans votre annuaire local",
+    "d": "votre bureau de permis local"
+   },
+   "explanation": "Tenez à jour l'adresse de votre dossier de conducteur."
+  },
+  "motorcycle-permit-age": {
+   "question": "L'âge minimum pour obtenir un permis d'apprentissage moto est :",
+   "options": {
+    "a": "14 ans",
+    "b": "15 ans",
+    "c": "15 ans et demi",
+    "d": "16 ans"
+   },
+   "explanation": "Vérifiez les exigences actuelles du Missouri pour les permis d'apprentissage moto."
+  },
+  "intermediate-license-restrictions": {
+   "question": "Pour un conducteur titulaire d'un permis intermédiaire, les restrictions sont :",
+   "options": {
+    "a": "le conducteur doit porter la ceinture",
+    "b": "tous les passagers doivent porter la ceinture",
+    "c": "un couvre-feu de conduite de 1 h à 5 h du matin",
+    "d": "toutes ces réponses"
+   },
+   "explanation": "Respectez les restrictions sur la ceinture et la conduite de nuit du permis intermédiaire."
+  },
+  "organ-donor": {
+   "question": "Pour faire savoir que vous voulez être donneur d'organes, vous devez :",
+   "options": {
+    "a": "remplir les informations de donneur au dos de votre permis",
+    "b": "parler de votre décision à vos proches",
+    "c": "faire signer le dos de votre permis par deux témoins",
+    "d": "toutes ces réponses"
+   },
+   "explanation": "Faites connaître votre choix et suivez la procédure d'inscription des donneurs."
+  },
+  "driver-examination-location": {
+   "question": "Où faut-il aller pour passer les examens du permis du Missouri ?",
+   "options": {
+    "a": "dans n'importe quel centre d'examen de la Missouri State Highway Patrol",
+    "b": "dans n'importe quel bureau du Département des Transports",
+    "c": "dans n'importe quel bureau de permis du Missouri",
+    "d": "au cours de conduite du lycée le plus proche"
+   },
+   "explanation": "Les examens du permis ont lieu dans des centres d'examen désignés."
+  },
+  "vehicle-driving-test-inspection": {
+   "question": "L'examinateur de la Missouri State Highway Patrol vérifiera le véhicule avant l'examen pratique :",
+   "options": {
+    "a": "pour chercher des pièces volées",
+    "b": "pour s'assurer que le véhicule a l'équipement obligatoire",
+    "c": "pour s'assurer que le véhicule peut rouler en sécurité",
+    "d": "réponses b et c"
+   },
+   "explanation": "Le véhicule doit avoir l'équipement obligatoire et rouler en sécurité."
+  },
+  "fail-driving-test-three-times": {
+   "question": "Si vous échouez trois fois à l'examen pratique :",
+   "options": {
+    "a": "l'examinateur vous remettra un rapport d'examen des compétences de conduite",
+    "b": "vous devez envoyer ce rapport au Département du Revenu",
+    "c": "le Département du Revenu exigera une formation à la conduite",
+    "d": "toutes ces réponses"
+   },
+   "explanation": "Suivez les instructions de l'examinateur et les exigences supplémentaires après plusieurs échecs."
+  },
+  "double-solid-yellow-lines": {
+   "question": "Deux lignes jaunes continues sur la chaussée signifient :",
+   "options": {
+    "a": "les deux conducteurs peuvent dépasser",
+    "b": "le dépassement est interdit",
+    "c": "on peut dépasser au sommet d'une côte",
+    "d": "on peut dépasser seulement de jour"
+   },
+   "explanation": "Deux lignes jaunes continues interdisent en général de les franchir pour dépasser."
+  },
+  "missouri-interstate-speed-limits": {
+   "question": "Les vitesses minimale et maximale sur les autoroutes inter-États du Missouri sont :",
+   "options": {
+    "a": "40/55",
+    "b": "40/70",
+    "c": "30/70",
+    "d": "55/75"
+   },
+   "explanation": "Respectez toujours les limitations affichées et la loi actuelle du Missouri."
+  },
+  "flashing-red-light": {
+   "question": "Un feu rouge clignotant signifie :",
+   "options": {
+    "a": "la même chose qu'un panneau stop",
+    "b": "le feu est en panne",
+    "c": "vous n'êtes pas obligé de vous arrêter complètement",
+    "d": "les conditions de conduite sont dangereuses"
+   },
+   "explanation": "Un feu rouge clignotant impose de s'arrêter, puis de repartir quand c'est sans danger."
+  },
+  "yellow-signal-light": {
+   "question": "Un feu jaune signifie :",
+   "options": {
+    "a": "le feu passe du vert au rouge",
+    "b": "vous devez freiner d'un coup",
+    "c": "vous devez accélérer",
+    "d": "la voiture devant vous roule trop lentement"
+   },
+   "explanation": "Un feu jaune fixe prévient que le feu va passer au rouge."
+  },
+  "speed-restriction-sign": {
+   "question": "Un panneau de vitesse conseillée :",
+   "options": {
+    "a": "peut être ignoré sous la pluie, la neige ou le verglas",
+    "b": "est de forme triangulaire",
+    "c": "est bleu avec des lettres noires",
+    "d": "indique une vitesse conseillée pour un virage"
+   },
+   "explanation": "Les panneaux de vitesse conseillée indiquent une vitesse sûre pour un virage."
+  },
+  "approaching-railroad-crossing": {
+   "question": "À l'approche d'un passage à niveau, vous devez :",
+   "options": {
+    "a": "ralentir",
+    "b": "regarder si un train arrive",
+    "c": "être prêt à vous arrêter",
+    "d": "toutes ces réponses"
+   },
+   "explanation": "Ralentissez, regardez si un train arrive et soyez prêt à vous arrêter."
+  },
+  "work-zone-signs": {
+   "question": "Les panneaux de zone de travaux signifient :",
+   "options": {
+    "a": "que c'est l'été",
+    "b": "que vous devez vous arrêter immédiatement et reculer",
+    "c": "que les conditions de conduite ne sont pas idéales",
+    "d": "que vous devez accélérer pour sortir de la zone de travaux"
+   },
+   "explanation": "Les zones de travaux peuvent comporter des changements de chaussée, des ouvriers et des dangers."
+  },
+  "no-right-on-red": {
+   "question": "Un panneau « No Right On Red » (interdit de tourner à droite au rouge) signifie :",
+   "options": {
+    "a": "même si le feu est rouge, vous pouvez tourner à droite",
+    "b": "si le feu est rouge, vous ne pouvez pas tourner à droite",
+    "c": "l'intersection connaît beaucoup d'accidents",
+    "d": "même si le feu est rouge, vous n'êtes pas obligé de vous arrêter"
+   },
+   "explanation": "Ne tournez pas à droite au rouge là où ce panneau est installé."
+  },
+  "emergency-vehicles": {
+   "question": "Les véhicules d'urgence :",
+   "options": {
+    "a": "sont prioritaires quand ils utilisent sirène, klaxon et gyrophares rouges/bleus",
+    "b": "peuvent utiliser un haut-parleur pour donner des instructions",
+    "c": "peuvent se suivre",
+    "d": "toutes ces réponses"
+   },
+   "explanation": "Cédez le passage aux véhicules d'urgence et suivez les instructions légales."
+  },
+  "school-bus-children": {
+   "question": "Après vous être arrêté pour un bus scolaire qui dépose des enfants :",
+   "options": {
+    "a": "ne repartez pas avant que les enfants vous fassent signe",
+    "b": "faites attention aux enfants qui marchent au bord de la route",
+    "c": "accélérez rapidement",
+    "d": "allumez vos feux de détresse"
+   },
+   "explanation": "Surveillez bien les enfants avant de repartir quand c'est autorisé et sans danger."
+  },
+  "turn-signal-distance": {
+   "question": "Pour tourner à droite ou à gauche, le conducteur doit mettre son clignotant ________ avant le virage :",
+   "options": {
+    "a": "100 pieds",
+    "b": "50 pieds",
+    "c": "35 pieds",
+    "d": "5 pieds"
+   },
+   "explanation": "Mettez le clignotant au moins 100 pieds avant de tourner, comme l'exige la règle."
+  },
+  "handicapped-parking": {
+   "question": "Un conducteur peut utiliser une place de stationnement pour personnes handicapées :",
+   "options": {
+    "a": "si une personne handicapée se trouve dans le véhicule au moment du stationnement",
+    "b": "si l'on dépose ou prend une personne handicapée",
+    "c": "si le véhicule affiche une carte ou des plaques pour personne handicapée",
+    "d": "réponses a et c, ou b et c"
+   },
+   "explanation": "Le véhicule doit remplir les conditions de stationnement pour personnes handicapées."
+  },
+  "downhill-parking": {
+   "question": "Pour vous garer en descente sur une rue à double sens :",
+   "options": {
+    "a": "tournez les roues vers la droite",
+    "b": "tournez les roues vers la gauche",
+    "c": "gardez les roues droites",
+    "d": "laissez la boîte de vitesses au point mort"
+   },
+   "explanation": "En descente, tournez les roues vers le trottoir."
+  },
+  "green-traffic-signal": {
+   "question": "Quand le feu passe au vert, vous devez :",
+   "options": {
+    "a": "céder le passage aux piétons",
+    "b": "accélérer le plus vite possible jusqu'à l'intersection suivante",
+    "c": "reculer lentement",
+    "d": "ne pas bouger tant qu'un autre conducteur ne vous fait pas signe"
+   },
+   "explanation": "Vérifiez l'intersection et cédez le passage aux piétons avant d'avancer."
+  },
+  "littering": {
+   "question": "Jeter des déchets :",
+   "options": {
+    "a": "est interdit par la loi",
+    "b": "peut provoquer un accident",
+    "c": "peut entraîner une amende de 1 000 $ et jusqu'à un an de prison",
+    "d": "toutes ces réponses"
+   },
+   "explanation": "Jeter des déchets est illégal et peut créer des dangers et des sanctions."
+  },
+  "tractor-trailer-stopping-distance": {
+   "question": "Un semi-remorque entièrement chargé roulant à 55 mph peut avoir besoin de jusqu'à ______ pour s'arrêter complètement :",
+   "options": {
+    "a": "50 pieds",
+    "b": "125 pieds",
+    "c": "400 pieds",
+    "d": "750 pieds"
+   },
+   "explanation": "Un semi-remorque entièrement chargé a besoin d'une grande distance pour s'arrêter."
+  },
+  "truck-no-zone": {
+   "question": "La « No-Zone », c'est :",
+   "options": {
+    "a": "le terme qui désigne les angles morts autour d'un camion ou d'un bus",
+    "b": "une zone de vitesse spéciale",
+    "c": "une route où le volume des autoradios est limité",
+    "d": "l'émission de télé qui a remplacé La Quatrième Dimension"
+   },
+   "explanation": "La No-Zone désigne les grands angles morts autour des camions et des bus."
+  },
+  "seat-belts-child-restraints": {
+   "question": "Concernant les ceintures et les sièges pour enfants, il est vrai que :",
+   "options": {
+    "a": "il ne faut jamais placer un bébé ou un jeune enfant à l'avant d'un véhicule équipé d'airbags",
+    "b": "un airbag peut être dangereux pour un bébé ou un jeune enfant, même lors d'un choc à faible vitesse",
+    "c": "il faut toujours vérifier que tous les passagers portent une ceinture ou un siège pour enfant",
+    "d": "toutes ces réponses"
+   },
+   "explanation": "Utilisez les bons dispositifs de retenue et suivez les conseils de sécurité pour les enfants."
+  },
+  "tailgated": {
+   "question": "Quand quelqu'un vous suit de trop près :",
+   "options": {
+    "a": "s'il y a une voie libre à votre droite, rabattez-vous à droite",
+    "b": "s'il n'y a pas de voie libre à droite, attendez que la route soit dégagée devant et ralentissez doucement pour inciter l'autre conducteur à vous dépasser",
+    "c": "ne ralentissez jamais brusquement",
+    "d": "toutes ces réponses"
+   },
+   "explanation": "Restez calme, évitez de freiner brusquement et laissez l'autre conducteur dépasser en sécurité."
+  },
+  "liability-insurance": {
+   "question": "L'assurance responsabilité civile :",
+   "options": {
+    "a": "est obligatoire pour tous les propriétaires de véhicules au Missouri",
+    "b": "couvre la responsabilité légale de l'assuré pour les blessures causées à d'autres personnes ou les dégâts à leurs biens",
+    "c": "peut être résiliée dès que vous avez immatriculé votre véhicule",
+    "d": "réponses a et b"
+   },
+   "explanation": "L'assurance responsabilité civile aide à couvrir les blessures ou dégâts dont vous êtes légalement responsable."
+  },
+  "proof-of-insurance": {
+   "question": "Vous devez garder l'attestation de votre assurance responsabilité civile :",
+   "options": {
+    "a": "à votre bureau",
+    "b": "dans un coffre à la banque",
+    "c": "dans votre véhicule chaque fois qu'il est utilisé",
+    "d": "chez votre voisin"
+   },
+   "explanation": "Gardez l'attestation d'assurance à portée de main quand vous conduisez."
+  },
+  "unpaid-crash-damages": {
+   "question": "Si vous êtes responsable d'un accident et ne payez pas les dégâts :",
+   "options": {
+    "a": "votre permis, vos plaques ou les deux seront suspendus pendant un an.",
+    "b": "vous économiserez de l'argent",
+    "c": "votre voiture sera saisie",
+    "d": "vous devez acheter une nouvelle voiture"
+   },
+   "explanation": "Ne pas payer les dégâts d'un accident peut entraîner la suspension du permis ou des plaques."
+  },
+  "reporting-crashes": {
+   "question": "Vous devez déclarer un accident au Bureau des permis si :",
+   "options": {
+    "a": "un conducteur non assuré est impliqué et les dégâts matériels dépassent 500 $",
+    "b": "votre véhicule a moins de 5 ans",
+    "c": "quelqu'un a été blessé ou tué",
+    "d": "réponses a et c"
+   },
+   "explanation": "Certains accidents doivent être déclarés au Bureau des permis."
+  },
+  "satop": {
+   "question": "SATOP est l'abréviation de :",
+   "options": {
+    "a": "Substance Abuse Traffic Offender Program (programme pour contrevenants liés aux substances)",
+    "b": "Salt And Tar On Pavement (sel et goudron sur la chaussée)",
+    "c": "Steer At The Other Point (braquer vers l'autre point)",
+    "d": "Stop Airing Tires Over Pressure (arrêter de surgonfler les pneus)"
+   },
+   "explanation": "SATOP signifie Substance Abuse Traffic Offender Program."
+  },
+  "ignition-interlock-cost": {
+   "question": "Si l'on vous oblige à installer un éthylotest anti-démarrage, le coût de l'installation et du contrôle mensuel est payé par :",
+   "options": {
+    "a": "le greffier du tribunal",
+    "b": "le policier",
+    "c": "vous",
+    "d": "le juge"
+   },
+   "explanation": "Le conducteur paie les frais d'installation et de contrôle."
+  },
+  "adult-bac-limit": {
+   "question": "Au Missouri, le taux d'alcool dans le sang (BAC) à partir duquel il est illégal pour un adulte de conduire est :",
+   "options": {
+    "a": "0,08 % ou plus",
+    "b": "0,05 % ou plus",
+    "c": "0,020 % ou plus",
+    "d": "0,008 % ou plus"
+   },
+   "explanation": "D'autres limites peuvent s'appliquer aux moins de 21 ans et aux conducteurs professionnels."
+  },
+  "point-advisory-letter": {
+   "question": "Vous recevrez une lettre d'avertissement pour cumul de points si vous :",
+   "options": {
+    "a": "avez perdu trop de points sur votre dossier",
+    "b": "cumulez 4 points en 12 mois",
+    "c": "n'obtenez pas assez de points à l'examen du permis",
+    "d": "échouez à l'examen écrit"
+   },
+   "explanation": "Les points s'accumulent sur votre dossier et peuvent entraîner des avis ou des sanctions."
+  },
+  "driver-record-points": {
+   "question": "Les points :",
+   "options": {
+    "a": "ne sont pas inquiétants",
+    "b": "sont une bonne chose à avoir sur son dossier",
+    "c": "aident à trouver un emploi de chauffeur",
+    "d": "sont quelque chose que vous ne voulez pas sur votre dossier"
+   },
+   "explanation": "Les points pour infractions ont des conséquences négatives sur votre dossier de conducteur."
+  },
+  "fact-abbreviation": {
+   "question": "FACT est l'abréviation de :",
+   "options": {
+    "a": "Finance A Car Today (financez une voiture aujourd'hui)",
+    "b": "Full Ambulance Cannot Turn (ambulance pleine ne peut pas tourner)",
+    "c": "Fear of Authority Causes Tension (la peur de l'autorité crée des tensions)",
+    "d": "Failure to Appear in Court for Traffic violations (ne pas comparaître au tribunal pour infractions routières)"
+   },
+   "explanation": "FACT signifie Failure to Appear in Court for Traffic Violations."
+  },
+  "front-window-tint": {
+   "question": "Les vitres des portières avant peuvent être teintées au maximum à :",
+   "options": {
+    "a": "100 % de lumière bloquée",
+    "b": "ce qui est joli",
+    "c": "65 % de lumière bloquée",
+    "d": "50 % de lumière bloquée"
+   },
+   "explanation": "Vérifiez les lois actuelles du Missouri sur la teinte des vitres pour connaître la limite légale."
+  },
+  "license-plate-frame": {
+   "question": "Un cadre de plaque d'immatriculation :",
+   "options": {
+    "a": "peut cacher le mot Missouri sur la plaque",
+    "b": "ne doit cacher aucune information de la plaque",
+    "c": "peut cacher les vignettes de mois et d'année",
+    "d": "peut cacher le texte en bas de la plaque"
+   },
+   "explanation": "Le cadre ne doit pas masquer les informations obligatoires de la plaque."
+  },
+  "vehicle-title-deadline": {
+   "question": "Quand une personne achète un véhicule, elle doit faire établir le titre de propriété dans un délai de :",
+   "options": {
+    "a": "30 jours",
+    "b": "6 mois",
+    "c": "1 semaine",
+    "d": "1 an"
+   },
+   "explanation": "Vérifiez les exigences actuelles du Missouri pour le délai le plus récent."
+  }
+ }
+}

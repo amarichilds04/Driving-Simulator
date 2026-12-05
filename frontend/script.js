@@ -1,11 +1,14 @@
+// RoadReady main script: accounts, flashcards, practice quiz, page navigation.
+// Mock exam, sign quiz, dashboard and badges live in features.js.
+// All user-facing text goes through t() from i18n.js so it can be translated.
+
 let loggedIn = false;
 let currentAccount = null;
 let accountMode = 'signin';
 let scorePromptShown = false;
 let currentCardIndex = 0;
+let cardOrder = [];
 let cardIsFlipped = false;
-let lastQuizScore = null;
-let pageAfterLogin = 'home';
 let currentQuestion = null;
 let lastQuestionId = null;
 let questionToPractice = null;
@@ -13,63 +16,41 @@ let totalAnswered = 0;
 let totalCorrect = 0;
 let quizFinished = false;
 let questionBank = [];
-let missedList = [];
+let selectedChapter = 'all';
 
-async function api(path, method='GET', body){
-        const token = localStorage.getItem('token'); // this is saved at login
-        const headers = { 'Content-Type': 'application/json' };
-        if(token) headers.Authorization = 'Bearer ' + token; // verifies whose logged in
-        
-        const res = await fetch('/api' + path, {
-            method: method,
-            headers: headers,
-            body: body ? JSON.stringify(body) : undefined
-        });
-        const data = await res.json().catch(() => ({})); // dont crash if data is empty
-            
-        if(!res.ok) throw new Error(data.error || 'Request failed');
-        return data; // {user, token}
-        }
+async function api(path, method = 'GET', body) {
+    const token = localStorage.getItem('token'); // this is saved at login
+    const headers = { 'Content-Type': 'application/json' };
+    if (token) headers.Authorization = 'Bearer ' + token; // verifies whose logged in
 
-async function retrievelogin(){
+    const res = await fetch('/api' + path, {
+        method: method,
+        headers: headers,
+        body: body ? JSON.stringify(body) : undefined
+    });
+    const data = await res.json().catch(() => ({})); // dont crash if data is empty
 
+    if (!res.ok) throw new Error(data.error || 'Request failed');
+    return data; // {user, token}
 }
 
-//call question route to retrieve questions from json file
-async function initialize_questions(){
-    questionBank = await api('/questions');
-}
-
-//this function calls the progress route and establishes connection to script js
-// assigns values to variables Destiny created 
-async function loadProgress() {
-    const data = await api('/progress');
-    missedList = data.missed;
-    totalAnswered = data.totals.answered;
-    totalCorrect = data.totals.right;
-    renderMissedQuestions();
-    updateResults();
-}
-
-// establishes when a user is logged in, and makes sure their information doesn't restart for their session
-function startSession(user) {
-    currentAccount = user.email;
-    loggedIn = true;
-    document.getElementById('account-nav-link').textContent = user.name ? user.name : 'My Account';
-    document.getElementById('logout-btn').hidden = false;
-}
-
-async function restoreLogin() {
-    if (!localStorage.getItem('token')) return; // this allows for guest users to have usage if they dont have token
+async function initialize_questions() {
     try {
-        const user = await api('/me'); // this allows server to verify token by calling route and prevous function
-        startSession(user);
-        await loadProgress();
+        questionBank = await api('/questions');
     } catch (err) {
-        localStorage.removeItem('token'); // removes token if its exipired or not valid 
+        // keep the rest of the site working even if questions fail to load
+        console.error('Could not load questions:', err);
+        questionBank = [];
     }
 }
 
+function escapeHTML(text) {
+    return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
 
 const flashcards = [
     {
@@ -338,67 +319,52 @@ const flashcards = [
     }
 ];
 
-function logout() {
-    localStorage.removeItem('token');
-    loggedIn = false;
-    currentAccount = null;
-    missedList = [];
-    totalAnswered = 0;
-    totalCorrect = 0;
-    document.getElementById('account-nav-link').textContent = 'Sign In / Sign Up';
-    document.getElementById('logout-btn').hidden = true;
-    renderMissedQuestions();
-    updateResults();
-    showPage('home');
+
+// ---------- Flashcards ----------
+
+function resetCardOrder(shuffle) {
+    cardOrder = flashcards.map(function (_, index) { return index; });
+    if (shuffle) {
+        for (let i = cardOrder.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [cardOrder[i], cardOrder[j]] = [cardOrder[j], cardOrder[i]];
+        }
+    }
+    currentCardIndex = 0;
+    cardIsFlipped = false;
 }
 
-
 function showFlashcard() {
-    const card = flashcards[currentCardIndex];
+    if (!cardOrder.length) resetCardOrder(false);
+    const cardNumber = cardOrder[currentCardIndex];
+    const card = flashcards[cardNumber];
     const cardElement = document.getElementById('flashcard');
 
     if (!card || !cardElement) {
         return;
     }
 
-    const frontTitle = document.getElementById('flashcard-front-title');
-    const backMeaning = document.getElementById('flashcard-back-meaning');
+    const text = tCard(cardNumber, card);
+
+    document.getElementById('flashcard-front-title').textContent = text.name;
+    document.getElementById('flashcard-back-meaning').textContent = text.meaning;
+    document.getElementById('flashcard-count').textContent =
+        t('prac.cardCount', { n: currentCardIndex + 1, total: flashcards.length });
+
     const backImage = document.getElementById('flashcard-back-image');
-    const cardCount = document.getElementById('flashcard-count');
-
-    if (frontTitle) {
-        frontTitle.textContent = card.name;
-    }
-
-    if (backMeaning) {
-        backMeaning.textContent = card.meaning;
-    }
-
-    if (cardCount) {
-        cardCount.textContent =
-            'Card ' + (currentCardIndex + 1) + ' of ' + flashcards.length;
-    }
-
-    if (backImage) {
-        if (card.image) {
-            backImage.src = card.image;
-            backImage.alt = card.alt || '';
-            backImage.hidden = false;
-        } else {
-            backImage.removeAttribute('src');
-            backImage.alt = '';
-            backImage.hidden = true;
-        }
+    if (card.image) {
+        backImage.src = card.image;
+        backImage.alt = card.alt || '';
+        backImage.hidden = false;
+    } else {
+        backImage.removeAttribute('src');
+        backImage.alt = '';
+        backImage.hidden = true;
     }
 
     cardElement.classList.toggle('flipped', cardIsFlipped);
-
-    cardElement.setAttribute(
-        'aria-label',
-        card.name + ' flashcard. Click to ' +
-        (cardIsFlipped ? 'see the topic' : 'see the definition')
-    );
-
+    cardElement.setAttribute('aria-label',
+        t(cardIsFlipped ? 'prac.cardAriaBack' : 'prac.cardAriaFront', { name: text.name }));
     cardElement.setAttribute('aria-pressed', String(cardIsFlipped));
 }
 
@@ -408,16 +374,16 @@ function flipFlashcard() {
 }
 
 
+// ---------- Accounts ----------
+
 function setAccountMode(mode) {
     accountMode = mode;
     const signingUp = mode === 'signup';
     document.getElementById('name-field').hidden = !signingUp;
     document.getElementById('account-name').required = signingUp;
-    document.getElementById('account-title').textContent = signingUp ? 'Create your account' : 'Welcome back';
-    document.getElementById('account-description').textContent = signingUp
-        ? 'Create an account to save scores and review missed questions.'
-        : 'Sign in to save your quiz scores and missed questions.';
-    document.getElementById('account-submit').textContent = signingUp ? 'Create Account' : 'Sign In';
+    document.getElementById('account-title').textContent = t(signingUp ? 'login.titleSignup' : 'login.titleSignin');
+    document.getElementById('account-description').textContent = t(signingUp ? 'login.descSignup' : 'login.descSignin');
+    document.getElementById('account-submit').textContent = t(signingUp ? 'login.submitSignup' : 'login.submitSignin');
     document.getElementById('password').autocomplete = signingUp ? 'new-password' : 'current-password';
     document.getElementById('show-signin').classList.toggle('active', !signingUp);
     document.getElementById('show-signup').classList.toggle('active', signingUp);
@@ -425,144 +391,157 @@ function setAccountMode(mode) {
 }
 
 function openAccountPage(mode) {
-    if (loggedIn) {showPage('results'); return;}
-    pageAfterLogin = 'results';
     setAccountMode(mode || 'signin');
     showPage('login');
 }
 
-function getAccounts() {
-    try {
-        return JSON.parse(localStorage.getItem('roadReadyAccounts')) || {};
-    } catch (error) {
-        return {};
-    }
-}
-
-function saveAccountProgress() {
-    if (!currentAccount) return;
-    const accounts = getAccounts();
-    if (!accounts[currentAccount]) return;
-    accounts[currentAccount].scores = accounts[currentAccount].scores || [];
-    if (lastQuizScore !== null) {
-        accounts[currentAccount].scores.push({ score: lastQuizScore, completed: totalAnswered, date: new Date().toLocaleDateString() });
-    }
-    accounts[currentAccount].missed = getMissedQuestions();
-    localStorage.setItem('roadReadyAccounts', JSON.stringify(accounts));
-}
-
-function showSavePrompt() {
-    if (scorePromptShown) return;
-    scorePromptShown = true;
-    if (!loggedIn) {
-        document.getElementById('save-score-prompt').hidden = false;
+// Header link: "Sign In / Sign Up" when signed out, "Sign Out" when signed in
+function handleAccountLink() {
+    if (loggedIn) {
+        signOut();
     } else {
-        saveAccountProgress();
+        openAccountPage();
     }
 }
 
-function getMissedQuestions() {
-        return missedList;
-    
+let signedInUser = null;
+
+// Shows "Welcome, name!" instead of putting the name in the nav
+function setSignedInUser(user) {
+    signedInUser = user;
+    currentAccount = user.email;
+    loggedIn = true;
+    document.getElementById('save-score-prompt').hidden = true;
+    renderAccountArea();
+    loadProgress();
 }
 
+function renderAccountArea() {
+    const welcomeText = document.getElementById('welcome-text');
+    const homeWelcome = document.getElementById('home-welcome');
+    const link = document.getElementById('account-nav-link');
 
-function saveMissedQuestion(question, selectedAnswer) {
-    let missedQuestions = getMissedQuestions();
-
-    const alreadySaved = missedQuestions.some(function(item) {
-        return item.id === question.id;
-    });
-
-    if (!alreadySaved) {
-        missedQuestions.push({
-            id: question.id,
-            selectedAnswer: selectedAnswer
-        });
-    } else {
-        missedQuestions = missedQuestions.map(function(item) {
-            if (item.id === question.id) {
-                item.selectedAnswer = selectedAnswer;
-            }
-
-            return item;
-        });
-  }
-
-    missedList = missedQuestions;
-}
-
-
-function removeMissedQuestion(questionId) {
-    const missedQuestions = getMissedQuestions().filter(function(item) {
-        return item.id !== questionId;
-    });
-
-    missedList = missedQuestions;
-}
-
-
-function renderRandomQuestion() {
-    let availableQuestions = questionBank;
-
-    if (questionBank.length > 1 && lastQuestionId) {
-        availableQuestions = questionBank.filter(function(question) {
-            return question.id !== lastQuestionId;
-        });
-    }
-
-    const randomIndex = Math.floor(Math.random() * availableQuestions.length);
-    currentQuestion = availableQuestions[randomIndex];
-
-    questionToPractice = null;
-    showQuestion();
-}
-
-
-function practiceQuestion(questionId) {
-    questionToPractice = questionId;
-    showPage('quiz');
-}
-
-
-function showQuestion() {
-    const questionArea = document.getElementById('quiz-question-area');
-    const feedback = document.getElementById('quiz-feedback');
-    const submitButton = document.getElementById('submit-quiz');
-    const nextButton = document.getElementById('next-question');
-    const questionCount = document.getElementById('question-count');
-
-    if (!questionArea || !currentQuestion) {
+    if (!loggedIn || !signedInUser) {
+        welcomeText.hidden = true;
+        homeWelcome.hidden = true;
+        link.textContent = t('nav.signin');
         return;
     }
 
-    questionCount.textContent = 'Practice Question';
-
-    let questionHTML = '<div class="quiz-question">';
-    questionHTML += '<h3>' + currentQuestion.question + '</h3>';
-
-    currentQuestion.options.forEach(function(option) {
-        questionHTML += `
-            <label class="answer-option" data-value="${option.value}">
-                <input type="radio" name="quiz-answer" value="${option.value}">
-                <span>${option.text}</span>
-            </label>
-        `;
-    });
-
-    questionHTML += '</div>';
-    questionArea.innerHTML = questionHTML;
-
-    feedback.textContent = '';
-    feedback.className = '';
-    submitButton.hidden = false;
-    submitButton.disabled = false;
-    nextButton.hidden = true;
-    quizFinished = false;
-
-    
+    const firstName = signedInUser.name ? signedInUser.name.trim().split(/\s+/)[0] : '';
+    welcomeText.textContent = firstName ? t('account.welcomeName', { name: firstName }) : t('account.welcomeBack');
+    welcomeText.hidden = false;
+    homeWelcome.textContent = firstName ? t('account.homeHiName', { name: firstName }) : t('account.homeHi');
+    homeWelcome.hidden = false;
+    link.textContent = t('nav.signout');
 }
 
+function signOut() {
+    localStorage.removeItem('token');
+    loggedIn = false;
+    currentAccount = null;
+    signedInUser = null;
+    scorePromptShown = false;
+    missedList = [];
+    serverTotals = null;
+    renderAccountArea();
+    renderMissedQuestions();
+    if (typeof refreshProgressViews === 'function') refreshProgressViews();
+    showPage('home');
+}
+
+// Keep people signed in after a page refresh (token is still in localStorage)
+async function restoreSession() {
+    if (!localStorage.getItem('token')) return;
+    try {
+        const user = await api('/me');
+        setSignedInUser(user);
+    } catch (err) {
+        localStorage.removeItem('token'); // expired or invalid
+    }
+}
+
+// Server messages are English; show a translated version when we know it
+function translateServerError(message) {
+    const known = {
+        'Invalid email or password.': 'login.errInvalid',
+        'An account with this email already exists.': 'login.errExists',
+        'Enter your name, email, and a password of 8–72 characters.': 'login.errFields',
+        'Email and password are required.': 'login.errRequired',
+        'Could not create account.': 'login.errCreate',
+        'Could not sign in.': 'login.errSignin'
+    };
+    return known[message] ? t(known[message]) : message;
+}
+
+function showSavePrompt() {
+    if (scorePromptShown || loggedIn) return;
+    scorePromptShown = true;
+    document.getElementById('save-score-prompt').hidden = false;
+}
+
+
+// ---------- Missed questions (saved in this browser) ----------
+
+// Signed in: missed questions come from the database (/api/progress).
+// Guests: they are kept in this browser.
+let missedList = [];
+let serverTotals = null; // { answered, right } from the database when signed in
+
+function getMissedQuestions() {
+    if (loggedIn) return missedList.slice();
+    try {
+        return JSON.parse(localStorage.getItem('roadReadyMissed')) || [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function storeMissedQuestions(list) {
+    if (loggedIn) {
+        missedList = list;
+    } else {
+        localStorage.setItem('roadReadyMissed', JSON.stringify(list));
+    }
+}
+
+// Loads the signed-in user's missed questions and totals from the database
+async function loadProgress() {
+    try {
+        const data = await api('/progress');
+        missedList = data.missed || [];
+        serverTotals = data.totals || null;
+    } catch (err) {
+        console.error(err);
+    }
+    renderMissedQuestions();
+    if (typeof refreshProgressViews === 'function') refreshProgressViews();
+}
+
+// Saves one answer to the database (signed-in users only)
+function syncAnswer(questionId, selected, correct) {
+    if (!loggedIn || !localStorage.getItem('token') || !selected) return;
+    if (serverTotals) {
+        serverTotals.answered++;
+        if (correct) serverTotals.right++;
+    }
+    api('/answer', 'POST', { question_id: questionId, selected: selected }).catch(console.error);
+}
+
+function saveMissedQuestion(question, selectedAnswer) {
+    const missedQuestions = getMissedQuestions().filter(function (item) {
+        return item.id !== question.id;
+    });
+    missedQuestions.push({ id: question.id, selectedAnswer: selectedAnswer });
+    storeMissedQuestions(missedQuestions);
+}
+
+function removeMissedQuestion(questionId) {
+    const missedQuestions = getMissedQuestions().filter(function (item) {
+        return item.id !== questionId;
+    });
+    storeMissedQuestions(missedQuestions);
+}
 
 function renderMissedQuestions() {
     const practiceArea = document.getElementById('missed-questions');
@@ -573,32 +552,30 @@ function renderMissedQuestions() {
     }
 
     const missedQuestions = getMissedQuestions();
-
-    countLabel.textContent = missedQuestions.length + ' questions';
+    countLabel.textContent = t('prac.missedCount', { n: missedQuestions.length });
 
     if (missedQuestions.length === 0) {
-        practiceArea.innerHTML =
-            '<p>You do not have any missed questions yet. Keep practicing!</p>';
+        practiceArea.innerHTML = '<p>' + escapeHTML(t('prac.noMissed')) + '</p>';
         return;
     }
 
     practiceArea.innerHTML = '';
 
-    missedQuestions.forEach(function(missed) {
-        const question = questionBank.find(function(item) {
+    missedQuestions.forEach(function (missed) {
+        const original = questionBank.find(function (item) {
             return item.id === missed.id;
         });
 
-        if (!question) {
+        if (!original) {
             return;
         }
 
-        const chosenOption = question.options.find(function(option) {
+        const question = tq(original);
+        const chosenOption = question.options.find(function (option) {
             return option.value === missed.selectedAnswer;
         });
-
-        const correctOption = question.options.find(function(option) {
-            return option.value === question.answer;
+        const correctOption = question.options.find(function (option) {
+            return option.value === original.answer;
         });
 
         const card = document.createElement('article');
@@ -609,62 +586,170 @@ function renderMissedQuestions() {
 
         const wrongAnswer = document.createElement('p');
         wrongAnswer.className = 'wrong-answer';
-        wrongAnswer.textContent = 'Your previous answer: ' +
-            (chosenOption ? chosenOption.text : 'Not available');
+        wrongAnswer.textContent = t('prac.yourAnswer', { answer: chosenOption ? chosenOption.text : t('prac.notAvailable') });
 
         const rightAnswer = document.createElement('p');
         rightAnswer.className = 'right-answer';
-        rightAnswer.textContent = 'Correct answer: ' + correctOption.text;
+        rightAnswer.textContent = t('prac.correctAnswer', { answer: correctOption ? correctOption.text : '' });
 
         const explanation = document.createElement('p');
         explanation.textContent = question.explanation;
 
+        const actions = document.createElement('div');
+        actions.className = 'missed-actions';
+
         const practiceButton = document.createElement('button');
         practiceButton.className = 'btn btn-secondary';
-        practiceButton.textContent = 'Try This Question';
-
-        practiceButton.addEventListener('click', function() {
-            practiceQuestion(question.id);
+        practiceButton.textContent = t('prac.tryQuestion');
+        practiceButton.addEventListener('click', function () {
+            practiceQuestion(original.id);
         });
+        actions.appendChild(practiceButton);
+
+        const chapter = QUESTION_CHAPTERS[original.id];
+        if (chapter) {
+            actions.appendChild(makeReadMoreButton(chapter));
+        }
 
         card.appendChild(heading);
         card.appendChild(wrongAnswer);
         card.appendChild(rightAnswer);
         card.appendChild(explanation);
-        card.appendChild(practiceButton);
-
+        card.appendChild(actions);
         practiceArea.appendChild(card);
     });
 }
 
-
-function updateResults() {
-    const score = totalAnswered === 0
-        ? 0
-        : Math.round((totalCorrect / totalAnswered) * 100);
-
-    document.getElementById('result-score').textContent = score + '%';
-    document.getElementById('result-completed').textContent = totalAnswered;
-    document.getElementById('result-missed').textContent =
-        getMissedQuestions().length;
-   // removed old const of savedSummary so that local access wasn't clashing with
-   // database retrieval
+// "📖 Read more: Chapter 7" button that opens the guide at that chapter
+function makeReadMoreButton(chapter) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'text-button read-more';
+    button.textContent = t('quiz.readMore', { chapter: chapterLabel(chapter) });
+    button.addEventListener('click', function () {
+        openGuideChapter(chapter);
+    });
+    return button;
 }
 
+
+// ---------- Practice quiz ----------
+
+function questionsForSelectedChapter() {
+    if (selectedChapter === 'all') return questionBank;
+    return questionBank.filter(function (question) {
+        return String(QUESTION_CHAPTERS[question.id]) === String(selectedChapter);
+    });
+}
+
+function renderChapterFilter() {
+    const select = document.getElementById('chapter-filter');
+    if (!select) return;
+
+    const counts = {};
+    questionBank.forEach(function (question) {
+        const chapter = QUESTION_CHAPTERS[question.id];
+        if (chapter) counts[chapter] = (counts[chapter] || 0) + 1;
+    });
+
+    let options = '<option value="all">' + escapeHTML(t('quiz.allChapters', { n: questionBank.length })) + '</option>';
+    Object.keys(counts).map(Number).sort(function (a, b) { return a - b; }).forEach(function (chapter) {
+        options += '<option value="' + chapter + '">' +
+            escapeHTML(t('quiz.chapterOption', { chapter: chapterLabel(chapter), n: counts[chapter] })) + '</option>';
+    });
+
+    select.innerHTML = options;
+    select.value = String(selectedChapter);
+}
+
+function renderRandomQuestion() {
+    const pool = questionsForSelectedChapter();
+    let availableQuestions = pool;
+
+    if (pool.length > 1 && lastQuestionId) {
+        availableQuestions = pool.filter(function (question) {
+            return question.id !== lastQuestionId;
+        });
+    }
+
+    currentQuestion = availableQuestions[Math.floor(Math.random() * availableQuestions.length)];
+    questionToPractice = null;
+    showQuestion();
+}
+
+function practiceQuestion(questionId) {
+    questionToPractice = questionId;
+    openQuizMode('practice');
+}
+
+function showQuestion() {
+    const questionArea = document.getElementById('quiz-question-area');
+    const feedback = document.getElementById('quiz-feedback');
+    const submitButton = document.getElementById('submit-quiz');
+    const nextButton = document.getElementById('next-question');
+    const skipButton = document.getElementById('skip-question');
+
+    if (!questionArea) {
+        return;
+    }
+
+    document.getElementById('quiz-read-more').innerHTML = '';
+
+    if (!currentQuestion) {
+        questionArea.innerHTML = '<p>' + escapeHTML(t('quiz.loadError')) + '</p>';
+        submitButton.hidden = true;
+        skipButton.hidden = true;
+        return;
+    }
+
+    submitButton.hidden = false;
+    skipButton.hidden = false;
+    updateQuizScore();
+
+    const question = tq(currentQuestion);
+    const chapter = QUESTION_CHAPTERS[currentQuestion.id];
+
+    let questionHTML = '<div class="quiz-question">';
+    if (chapter) {
+        questionHTML += '<p class="question-chapter">' + escapeHTML(chapterLabel(chapter)) + '</p>';
+    }
+    questionHTML += '<h3>' + escapeHTML(question.question) + '</h3>';
+
+    question.options.forEach(function (option, index) {
+        questionHTML += '<label class="answer-option" data-value="' + escapeHTML(option.value) + '">' +
+            '<input type="radio" name="quiz-answer" value="' + escapeHTML(option.value) + '">' +
+            '<span class="option-key">' + (index + 1) + '</span>' +
+            '<span>' + escapeHTML(option.text) + '</span>' +
+            '</label>';
+    });
+
+    questionHTML += '</div>';
+    questionArea.innerHTML = questionHTML;
+
+    feedback.textContent = '';
+    feedback.className = '';
+    submitButton.disabled = false;
+    nextButton.hidden = true;
+    quizFinished = false;
+}
+
+function updateQuizScore() {
+    const label = document.getElementById('quiz-score');
+    if (!label) return;
+    const percent = totalAnswered === 0 ? '' : ' (' + Math.round((totalCorrect / totalAnswered) * 100) + '%)';
+    label.textContent = t('quiz.score', { correct: totalCorrect, total: totalAnswered }) + percent;
+}
 
 function checkAnswer() {
     if (!currentQuestion || quizFinished) {
         return;
     }
 
-    const selectedAnswer = document.querySelector(
-        'input[name="quiz-answer"]:checked'
-    );
-
+    const selectedAnswer = document.querySelector('input[name="quiz-answer"]:checked');
     const feedback = document.getElementById('quiz-feedback');
 
     if (!selectedAnswer) {
-        feedback.textContent = 'Please select an answer first.';
+        feedback.textContent = t('quiz.selectFirst');
         feedback.className = '';
         return;
     }
@@ -672,29 +757,30 @@ function checkAnswer() {
     quizFinished = true;
     totalAnswered++;
 
+    const question = tq(currentQuestion);
     const isCorrect = selectedAnswer.value === currentQuestion.answer;
 
     if (isCorrect) {
         totalCorrect++;
         removeMissedQuestion(currentQuestion.id);
-
-        feedback.textContent = 'Correct! ' + currentQuestion.explanation;
+        feedback.textContent = t('quiz.correct') + ' ' + question.explanation;
         feedback.className = 'correct-message';
     } else {
         saveMissedQuestion(currentQuestion, selectedAnswer.value);
-
-        feedback.textContent = 'Incorrect. The correct answer is "' +
-            currentQuestion.options.find(function(option) {
-                return option.value === currentQuestion.answer;
-            }).text + '". ' + currentQuestion.explanation;
-
+        const correctOption = question.options.find(function (option) {
+            return option.value === currentQuestion.answer;
+        });
+        feedback.textContent = t('quiz.incorrect', { answer: correctOption ? correctOption.text : '' }) + ' ' + question.explanation;
         feedback.className = 'incorrect-message';
     }
 
-  
-    document.querySelectorAll('.answer-option').forEach(function(label) {
-        const answerValue = label.dataset.value;
+    const chapter = QUESTION_CHAPTERS[currentQuestion.id];
+    if (chapter) {
+        document.getElementById('quiz-read-more').appendChild(makeReadMoreButton(chapter));
+    }
 
+    document.querySelectorAll('#quiz-question-area .answer-option').forEach(function (label) {
+        const answerValue = label.dataset.value;
         if (answerValue === currentQuestion.answer) {
             label.classList.add('correct');
         } else if (answerValue === selectedAnswer.value) {
@@ -702,48 +788,134 @@ function checkAnswer() {
         }
     });
 
-    
-    document.querySelectorAll('input[name="quiz-answer"]').forEach(function(input) {
+    document.querySelectorAll('input[name="quiz-answer"]').forEach(function (input) {
         input.disabled = true;
     });
 
     document.getElementById('submit-quiz').disabled = true;
     document.getElementById('next-question').hidden = false;
+    document.getElementById('skip-question').hidden = true;
+    document.getElementById('next-question').focus();
 
     lastQuestionId = currentQuestion.id;
 
+    recordAnswer(currentQuestion.id, isCorrect, 'practice');
+    syncAnswer(currentQuestion.id, selectedAnswer.value, isCorrect);
     renderMissedQuestions();
-    updateResults();
-    lastQuizScore = totalAnswered === 0 ? 0 : Math.round((totalCorrect / totalAnswered) * 100);
-    if (loggedIn) {
-        api('/answer', 'POST', {
-            question_id: currentQuestion.id,
-            selected: selectedAnswer.value
-        }).catch(console.error);
-    } else {
-        showSavePrompt();
-    }
+    updateQuizScore();
+    showSavePrompt();
 }
 
- 
+// Skip moves on without counting the question as right or wrong
+function skipQuestion() {
+    if (!currentQuestion || quizFinished) return;
+    lastQuestionId = currentQuestion.id;
+    questionToPractice = null;
+    renderRandomQuestion();
+    const feedback = document.getElementById('quiz-feedback');
+    feedback.textContent = t('quiz.skipped');
+    feedback.className = '';
+}
+
 function nextQuestion() {
     if (questionToPractice) {
-        const question = questionBank.find(function(item) {
+        const question = questionBank.find(function (item) {
             return item.id === questionToPractice;
         });
-
         questionToPractice = null;
-
         if (question) {
             currentQuestion = question;
             showQuestion();
             return;
         }
     }
-
     renderRandomQuestion();
 }
 
+// Clears the practice score (and, for "reset all", every saved stat)
+function resetPracticeScore() {
+    totalAnswered = 0;
+    totalCorrect = 0;
+    scorePromptShown = false;
+    localStorage.removeItem('roadReadyMissed');
+    missedList = [];
+    renderMissedQuestions();
+    updateQuizScore();
+    if (activeQuizMode === 'practice' && document.getElementById('quiz').classList.contains('active')) {
+        renderRandomQuestion();
+    }
+}
+
+// Reset buttons ask "are you sure?" on the first click, then reset on the second
+function setUpResetButtons() {
+    document.querySelectorAll('.reset-trigger').forEach(function (button) {
+        let confirmTimer = null;
+
+        button.addEventListener('click', function () {
+            const status = document.getElementById(button.dataset.resetStatus);
+            const resetAll = button.dataset.resetAll === 'true';
+
+            if (!button.classList.contains('confirming')) {
+                button.classList.add('confirming');
+                button.textContent = t('reset.confirm');
+                if (status) status.textContent = t(resetAll ? 'reset.warnAll' : 'reset.warn');
+                confirmTimer = setTimeout(function () {
+                    button.classList.remove('confirming');
+                    button.textContent = t(button.dataset.i18n);
+                    if (status) status.textContent = '';
+                }, 4000);
+                return;
+            }
+
+            clearTimeout(confirmTimer);
+            button.classList.remove('confirming');
+            button.textContent = t(button.dataset.i18n);
+            resetPracticeScore();
+            if (resetAll) resetAllStats();
+            refreshProgressViews();
+            if (status) status.textContent = t('reset.done');
+        });
+    });
+}
+
+
+// ---------- Page navigation ----------
+
+let activeQuizMode = 'practice';
+
+function openQuizMode(mode) {
+    activeQuizMode = mode;
+    showPage('quiz');
+}
+
+function setQuizMode(mode) {
+    activeQuizMode = mode;
+    document.querySelectorAll('.mode-tab').forEach(function (tab) {
+        const isActive = tab.dataset.mode === mode;
+        tab.classList.toggle('active', isActive);
+        tab.setAttribute('aria-selected', String(isActive));
+    });
+    document.querySelectorAll('.quiz-mode').forEach(function (panel) {
+        panel.hidden = panel.id !== 'mode-' + mode;
+    });
+
+    if (mode === 'practice') {
+        if (questionToPractice) {
+            const question = questionBank.find(function (item) {
+                return item.id === questionToPractice;
+            });
+            questionToPractice = null;
+            if (question) {
+                currentQuestion = question;
+                showQuestion();
+                return;
+            }
+        }
+        if (!currentQuestion || quizFinished) renderRandomQuestion();
+    }
+    if (mode === 'exam') showExamIntro();
+    if (mode === 'signs') showSignIntro();
+}
 
 function showPage(pageName) {
     const selectedPage = document.getElementById(pageName);
@@ -751,143 +923,250 @@ function showPage(pageName) {
     if (!selectedPage || !selectedPage.classList.contains('page')) {
         return;
     }
-    
 
-    document.querySelectorAll('.page').forEach(function(page) {
+    if (pageName !== 'quiz') stopExamTimer();
+
+    document.querySelectorAll('.page').forEach(function (page) {
         page.classList.remove('active');
     });
+    selectedPage.classList.add('active');
 
-    document.getElementById(pageName).classList.add('active');
-
-    if (pageName === 'quiz') {
-        if (questionToPractice) {
-            const question = questionBank.find(function(item) {
-                return item.id === questionToPractice;
-            });
-
-            if (question) {
-                currentQuestion = question;
-                showQuestion();
-            } else {
-                renderRandomQuestion();
-            }
+    document.querySelectorAll('.main-nav a[data-page]').forEach(function (link) {
+        const isCurrent = link.dataset.page === pageName;
+        link.classList.toggle('active', isCurrent);
+        if (isCurrent) {
+            link.setAttribute('aria-current', 'page');
         } else {
-            renderRandomQuestion();
+            link.removeAttribute('aria-current');
         }
-    }
+    });
+
+    if (pageName === 'resources') loadDriverGuide();
+    if (pageName === 'quiz') setQuizMode(activeQuizMode);
+    if (pageName === 'game') renderMissedQuestions();
 
     if (pageName === 'gameplay') {
-    const frame = document.getElementById('game-frame');
-    if (!frame.src) frame.src = '/game/index.html';
-}
-
-    if (pageName === 'results') {
-        updateResults();
+        // only load the (large) game when someone opens this page
+        const frame = document.getElementById('game-frame');
+        if (frame && !frame.getAttribute('src')) frame.src = '/game/index.html';
     }
 
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-    });
+    if (pageName === 'results' || pageName === 'home') refreshProgressViews();
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-
-
 function continueTo(pageName) {
+    if (pageName === 'quiz') activeQuizMode = 'practice';
     showPage(pageName);
 }
 
 
-document.addEventListener('DOMContentLoaded', async function() {
-    await initialize_questions(); // loads the questions
-    await restoreLogin(); // bring in the user's progress afterwards so data is chronological
-    const themeToggle = document.getElementById('theme-toggle');
+// ---------- Resources page: Missouri Driver Guide ----------
+// The guide is large, so it is only downloaded the first time someone opens Resources.
+let guideLoaded = false;
+let guideLoading = null;
 
-    
-    themeToggle.addEventListener('click', function() {
-        document.body.classList.toggle('dark');
+function loadDriverGuide() {
+    if (guideLoaded) return Promise.resolve();
+    if (guideLoading) return guideLoading;
 
-        if (document.body.classList.contains('dark')) {
-            themeToggle.textContent = '☀️';
-            themeToggle.setAttribute('aria-label', 'Switch to light mode');
-        } else {
-            themeToggle.textContent = '🌙';
-            themeToggle.setAttribute('aria-label', 'Switch to dark mode');
+    const container = document.getElementById('guide-content');
+    guideLoading = fetch('resources/driver-guide.html')
+        .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.text();
+        })
+        .then(function (html) {
+            container.innerHTML = html;
+            guideLoaded = true;
+            container.querySelectorAll('[data-guide-link]').forEach(function (link) {
+                link.addEventListener('click', function (event) {
+                    event.preventDefault();
+                    const target = document.getElementById(link.dataset.guideLink);
+                    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+            onGuideLoaded();
+        })
+        .catch(function () {
+            container.innerHTML = '<p>' + escapeHTML(t('res.loadError')) +
+                ' <a href="resources/Missouri-Driver-Guide.pdf" target="_blank" rel="noopener">' +
+                escapeHTML(t('res.openPdf')) + '</a></p>';
+        })
+        .finally(function () {
+            guideLoading = null;
+        });
+
+    return guideLoading;
+}
+
+function guideChapterElement(chapter) {
+    return document.querySelector('.guide-body h2.guide-chapter[id^="chapter-' + chapter + '-"]');
+}
+
+// Opens the Resources page scrolled to a chapter (used by "Read more" links)
+function openGuideChapter(chapter) {
+    showPage('resources');
+    loadDriverGuide().then(function () {
+        const target = guideChapterElement(chapter);
+        if (target) {
+            setTimeout(function () {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 50);
         }
-        
+    });
+}
+
+function setUpGuideBackToTop() {
+    const button = document.getElementById('guide-back-to-top');
+    if (!button) return;
+
+    window.addEventListener('scroll', function () {
+        const onResources = document.getElementById('resources').classList.contains('active');
+        button.hidden = !(onResources && window.scrollY > 900);
+    }, { passive: true });
+
+    button.addEventListener('click', function () {
+        const toc = document.querySelector('.guide-toc');
+        if (toc) toc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+}
+
+
+// ---------- Start-up ----------
+
+function setUpTheme() {
+    const themeToggle = document.getElementById('theme-toggle');
+    let dark = false;
+    try { dark = localStorage.getItem('roadReadyTheme') === 'dark'; } catch (e) { /* ignore */ }
+
+    function apply() {
+        document.body.classList.toggle('dark', dark);
+        themeToggle.textContent = dark ? '☀️' : '🌙';
+        themeToggle.setAttribute('aria-label', t(dark ? 'theme.light' : 'theme.dark'));
+    }
+
+    themeToggle.addEventListener('click', function () {
+        dark = !dark;
+        try { localStorage.setItem('roadReadyTheme', dark ? 'dark' : 'light'); } catch (e) { /* ignore */ }
+        apply();
+    });
+    onLanguageChange(apply);
+    apply();
+}
+
+document.addEventListener('DOMContentLoaded', async function () {
+    await Promise.all([initialize_questions(), initLanguage()]);
+
+    setUpTheme();
+    resetCardOrder(false);
+
+    document.getElementById('submit-quiz').addEventListener('click', checkAnswer);
+    document.getElementById('next-question').addEventListener('click', nextQuestion);
+    document.getElementById('skip-question').addEventListener('click', skipQuestion);
+    document.getElementById('chapter-filter').addEventListener('change', function (event) {
+        selectedChapter = event.target.value;
+        lastQuestionId = null;
+        renderRandomQuestion();
+    });
+    document.querySelectorAll('.mode-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+            setQuizMode(tab.dataset.mode);
+        });
     });
 
-    
-    document.getElementById('submit-quiz').addEventListener('click', checkAnswer);
+    setUpResetButtons();
+    setUpGuideBackToTop();
+    setUpFeatures();
 
-    document.getElementById('next-question').addEventListener('click', nextQuestion);
-    
-    document.getElementById('logout-btn').addEventListener('click', logout);
-
-    const loginForm = document.getElementById('login-form');
-    const loginMessage = document.getElementById('login-message');
-
-    document.getElementById('show-signin').addEventListener('click', function() {
+    document.getElementById('show-signin').addEventListener('click', function () {
         setAccountMode('signin');
     });
-    document.getElementById('show-signup').addEventListener('click', function() {
+    document.getElementById('show-signup').addEventListener('click', function () {
         setAccountMode('signup');
     });
     document.getElementById('flashcard').addEventListener('click', flipFlashcard);
-    document.getElementById('previous-card').addEventListener('click', function() {
+    document.getElementById('previous-card').addEventListener('click', function () {
         currentCardIndex = (currentCardIndex - 1 + flashcards.length) % flashcards.length;
         cardIsFlipped = false;
         showFlashcard();
     });
-    document.getElementById('next-card').addEventListener('click', function() {
+    document.getElementById('next-card').addEventListener('click', function () {
         currentCardIndex = (currentCardIndex + 1) % flashcards.length;
         cardIsFlipped = false;
         showFlashcard();
     });
-    document.getElementById('skip-save-prompt').addEventListener('click', function() {
+    document.getElementById('shuffle-cards').addEventListener('click', function () {
+        resetCardOrder(true);
+        showFlashcard();
+    });
+    document.getElementById('skip-save-prompt').addEventListener('click', function () {
         document.getElementById('save-score-prompt').hidden = true;
     });
-    document.getElementById('finish-game').addEventListener('click', function() {
-        lastQuizScore = totalAnswered === 0 ? 0 : Math.round((totalCorrect / totalAnswered) * 100);
-        showSavePrompt();
-        if (loggedIn) {
-            document.getElementById('quiz-feedback').textContent = 'Your progress has been saved in this browser.';
-        }
-    });
 
-    loginForm.addEventListener('submit', async function(event) {
+    const loginForm = document.getElementById('login-form');
+    const loginMessage = document.getElementById('login-message');
+
+    loginForm.addEventListener('submit', async function (event) {
         event.preventDefault();
         if (!loginForm.reportValidity()) return;
 
         const email = document.getElementById('email').value.trim().toLowerCase();
         const password = document.getElementById('password').value;
         const name = document.getElementById('account-name').value.trim();
-        
+
         let accountAccess;
         try {
-    
-            if (accountMode === 'signup'){
-                accountAccess = await api('/signup', 'POST', {name, email, password});
+            if (accountMode === 'signup') {
+                accountAccess = await api('/signup', 'POST', { name, email, password });
             } else {
                 accountAccess = await api('/login', 'POST', { email, password });
             }
             localStorage.setItem('token', accountAccess.token);
-            loginForm.reset()
+            loginForm.reset();
         } catch (err) {
-            loginMessage.textContent = err.message;
-            return
+            loginMessage.textContent = translateServerError(err.message);
+            return;
         }
-        
 
-  
-        startSession(accountAccess.user); //Uses function to bring home page and experience fro a loggin user
-        await loadProgress(); // function that calls updateResults & renderMissedQuestions 
-        loginMessage.textContent = accountMode === 'signup' ? 'Account created!' : 'Signed in! Your saved progress is ready.';
-        showPage('results');
+        setSignedInUser(accountAccess.user);
+        loginMessage.textContent = t(accountMode === 'signup' ? 'login.created' : 'login.signedIn');
+        showPage('home');
     });
 
-    renderMissedQuestions();
+    // Re-draw text that is built in JavaScript when the language changes
+    onLanguageChange(function () {
+        showFlashcard();
+        renderMissedQuestions();
+        renderChapterFilter();
+        updateQuizScore();
+        renderAccountArea();
+        setAccountMode(accountMode);
+        if (currentQuestion && !quizFinished) showQuestion();
+    });
 
-    updateResults();
+    setAccountMode('signin');
+    renderChapterFilter();
+    renderMissedQuestions();
+    updateQuizScore();
     showFlashcard();
+    showPage('home');
+    restoreSession();
+});
+
+
+// Receives a finished-drive score from the Unity game (inside the iframe), if the game sends one.
+window.addEventListener('message', async function (e) {
+    if (e.origin !== window.location.origin) return;           // only our own game
+    if (!e.data || e.data.type !== 'roadready:score') return;
+
+    const status = document.getElementById('score-status');
+    if (!localStorage.getItem('token')) return;
+    try {
+        await api('/scores', 'POST', e.data.payload);
+        status.textContent = t('game.scoreSaved');
+    } catch (err) {
+        status.textContent = t('game.scoreError');
+    }
 });
